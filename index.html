@@ -2,336 +2,341 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F4EEE2">
+<meta name="theme-color" content="#FFC62B">
+<meta name="apple-mobile-web-app-title" content="My Care">
 <title>Jyotiba's Diabetes Care</title>
-<meta name="claude:search" content="A phone-sized daily care tracker with a month calendar and a tick-off checklist for morning and night medicine and wound care. Tabs cover dos and don'ts, an Indian vegetarian-friendly diabetes plate and meal plan, and the complications of diabetes. Cream paper look with red, mustard and teal accents. A habit tracker and patient care plan app.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A large-print daily care app for an older person with diabetes, told mostly in pictures. Tap three big cards for morning medicine, night medicine and wound care, and a marigold garland blooms. Other tabs show picture dos and don'ts, real photos of Indian food to eat or avoid, a seated chair exercise video, and how diabetes affects the body. Habit tracker, calendar and patient care plan.">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F4EEE2;--card:#FFFBF3;--ink:#1F1A17;--soft:#6B6157;--line:#D9CFBF;--red:#D2402A;--mus:#E3A42B;--teal:#2F6F73;--teal-l:#DCEBEA}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--paper);color:var(--ink);font-family:'Atkinson Hyperlegible',Arial,sans-serif;font-size:17px;-webkit-tap-highlight-color:transparent}
-.app{max-width:480px;margin:0 auto;min-height:100vh;padding:20px 18px 110px}
-h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif}
-header .hi{font-size:15px;color:var(--soft);font-weight:700}
-header h1{font-size:30px;line-height:1.05;margin-top:2px}
-.tab{display:none}.tab.on{display:block}
-.sec{margin-top:22px}
-.sec h2{font-size:22px;margin-bottom:10px}
-.card{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px 16px}
-.hand{font-family:Caveat,cursive;font-size:24px;color:var(--red)}
+:root{color-scheme:light;--ink:#16202E;--soft:#4A5668;--line:#D5DCE6;--go:#157A43;--go-l:#DDF3E3;--stop:#C42032;--stop-l:#FFE1E1;--sun:#FFC62B;--sun-l:#FFF1C4;--blue:#1C55C9;--blue-l:#DFE9FF;--food:#E85D12;--food-l:#FFE8D6;--pink:#B3246F;--pink-l:#FFE0F0;--hue:var(--sun);--hue-l:var(--sun-l)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{background:#fff;color:var(--ink);font:400 20px/1.4 Mukta,'Noto Sans',Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,button,.big{font-family:'Baloo 2',Mukta,Arial,sans-serif;line-height:1.12}
+h1{font-size:36px;font-weight:800}h2{font-size:29px;font-weight:800;margin-bottom:14px}h3{font-size:23px;font-weight:700}
+img{display:block;max-width:100%}[hidden]{display:none!important}
+button{font-size:22px;font-weight:700;color:inherit;border:0;cursor:pointer;background:none}
+button:focus-visible,summary:focus-visible,video:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.tab{display:none;padding-bottom:calc(120px + env(safe-area-inset-bottom))}.tab.on{display:block}
+.in{max-width:620px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+.sec{padding-block:30px 4px}
+.sub{color:var(--soft)}
+#t-care{--hue:#2FA866;--hue-l:var(--go-l)}#t-diet{--hue:#FF8A3D;--hue-l:var(--food-l)}#t-move{--hue:#F06CB0;--hue-l:var(--pink-l)}#t-comp{--hue:#6EA1FF;--hue-l:var(--blue-l)}
+
+/* picture tile: images laid over each other in % */
+.pic{position:relative;aspect-ratio:4/3;width:100%;background:var(--hue-l);border-radius:20px;overflow:hidden}
+.pic img{position:absolute;aspect-ratio:1}
+
+/* hero */
+.hero{background:var(--hue);padding-top:env(safe-area-inset-top);overflow:hidden;position:relative}
+.hero .in{display:flex;align-items:flex-end;gap:8px;min-height:176px;position:relative}
+.hero .t{flex:1;padding-block:24px;align-self:center}
+.hero .t p{font-size:22px;font-weight:600;margin-top:4px}
+.hero .who{flex:0 0 38%;max-width:190px;align-self:flex-end}
+.hero .pic{background:none;border-radius:0;overflow:visible}
+#t-today .hero .in{padding-bottom:34px}#t-today .hero{background:linear-gradient(#FFD75A,#FFC02B)}
+#t-today .hero.eve{background:linear-gradient(#FFA25C,#FFC27A)}
+#t-today .hero.night{background:linear-gradient(#16275E,#2C4C9C);color:#fff}
+.sky{position:absolute;width:170px;right:-34px;top:62px;opacity:.95}
+#t-today .who{position:relative;z-index:1}
+.garland{display:block;width:100%;max-width:620px;margin:auto;height:auto;position:relative;z-index:1}
+.bloom{transform-box:fill-box;transform-origin:50% 0}
+.bloom .on,.bloom.done .off{display:none}.bloom.done .on{display:inline}
+.progress{font-size:24px;font-weight:700;background:#fff;color:var(--ink);border-radius:18px;padding:12px 18px;margin-top:-26px;position:relative;z-index:2;text-align:center;box-shadow:0 4px 14px #16202e2e}
+.progress.all{background:var(--go);color:#fff}
+
+/* tasks */
+.task{border:3px solid var(--line);border-radius:26px;padding:14px;margin-bottom:18px;background:#fff}
+.task .top{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}
+.task .pic{aspect-ratio:1}
+.when{font-weight:700;color:var(--soft);font-size:19px}
+.tick{width:100%;min-height:68px;margin-top:14px;border-radius:18px;background:var(--ink);color:#fff;font-size:25px;display:flex;align-items:center;justify-content:center;gap:12px}
+.tick i{width:34px;height:34px;border:4px solid #fff;border-radius:10px;display:grid;place-items:center}
+.tick svg{width:26px;display:none}
+.task.done{border-color:var(--go);background:var(--go-l)}
+.task.done .tick{background:var(--go)}.task.done .tick i{background:#fff}.task.done svg{display:block}
+summary{list-style:none;cursor:pointer;min-height:60px;margin-top:12px;border-radius:18px;background:var(--blue-l);color:#123F9B;font:700 22px 'Baloo 2',Mukta,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px}
+summary::-webkit-details-marker{display:none}summary img{width:38px}
+.steps{list-style:none;padding:0}
+.steps li{display:grid;grid-template-columns:46% 1fr;gap:14px;align-items:center;padding-block:14px;border-bottom:2px solid var(--line);font-size:21px;font-weight:600;line-height:1.25}
+.steps li:last-child{border:0}
+.steps .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font:800 23px 'Baloo 2',sans-serif;margin-bottom:6px}
+
+/* link banner to exercise */
+.go{display:block;padding:0;width:100%;text-align:left;border-radius:26px;overflow:hidden;background:var(--pink);color:#fff;position:relative}
+.go>img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:0 60%}
+.go span{display:flex;align-items:center;gap:12px;padding:14px 18px;font-size:25px}
+.play{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:#fff}
+.play::before{content:"";border:13px solid transparent;border-left:21px solid var(--pink);border-right:0;margin-left:5px}
+
 /* calendar */
-.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.cal-head h2{margin:0}
-.navb{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:18px;font-weight:700;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.dow{font-size:12px;font-weight:700;color:var(--soft);padding-bottom:2px}
-.day{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:15px;cursor:pointer;border:1.5px solid transparent;position:relative;background:transparent;color:var(--ink);font-family:inherit}
-.day.blank{cursor:default}
-.day.full{background:var(--teal);color:#fff}
-.day.part{background:#F6DFA8}
-.day.miss{color:#B5A998}
-.day.today{border-color:var(--ink)}
-.day.sel{outline:3px solid var(--red);outline-offset:1px}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--soft);margin-top:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.streak{display:flex;gap:10px;margin-top:12px}
-.streak .card{flex:1;padding:10px 12px}
-.streak b{font-family:'Bricolage Grotesque';font-size:28px;display:block;line-height:1}
-.streak span{font-size:13px;color:var(--soft)}
-/* checklist */
-.task{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1.5px dashed var(--line);cursor:pointer;user-select:none}
-.task:first-of-type{border-top:0;padding-top:4px}
-.box{flex:0 0 34px;height:34px;border:2.5px solid var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;background:#fff;transition:.15s}
-.task.done .box{background:var(--teal);border-color:var(--teal)}
-.box svg{opacity:0}.task.done .box svg{opacity:1}
-.task h3{font-size:19px}
-.task.done h3{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
-.task p{font-size:15px;color:var(--soft);margin-top:2px;line-height:1.35}
-.time{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--teal)}
-details{margin-top:8px}
-summary{font-size:14px;font-weight:700;color:var(--teal);cursor:pointer}
-details ol{margin:8px 0 0 20px;font-size:15px;line-height:1.45}
-.alldone{display:none;margin-top:10px;text-align:center}
-.alldone.show{display:block}
-/* do/dont */
-.dd{display:flex;gap:12px;padding:11px 0;border-top:1.5px dashed var(--line);font-size:16px;line-height:1.35}
-.dd:first-of-type{border-top:0}
-.mark{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;font-family:'Bricolage Grotesque'}
-.mk-do{background:var(--teal)}.mk-no{background:var(--red)}
-.dd b{display:block}
-.dd span{color:var(--soft);font-size:15px}
-.seg{display:flex;border:2px solid var(--ink);border-radius:30px;overflow:hidden;margin-bottom:12px}
-.seg button{flex:1;padding:10px;font:700 16px 'Atkinson Hyperlegible';background:var(--card);border:0;cursor:pointer;color:var(--ink)}
-.seg button.on{background:var(--ink);color:#fff}
-/* diet */
-.plate{display:flex;gap:16px;align-items:center}
-.plate svg{flex:0 0 150px}
-.plate ul{list-style:none;font-size:15px;line-height:1.4}
-.plate li{margin-bottom:8px;padding-left:16px;position:relative}
-.plate li:before{content:"";position:absolute;left:0;top:5px;width:10px;height:10px;border-radius:50%;background:var(--c)}
-.meal{display:flex;gap:12px;padding:11px 0;border-top:1.5px dashed var(--line)}
-.meal:first-of-type{border-top:0}
-.meal .t{flex:0 0 78px;font-family:'Bricolage Grotesque';font-weight:700;font-size:15px}
-.meal .t small{display:block;font-family:'Atkinson Hyperlegible';font-weight:400;color:var(--soft);font-size:12px}
-.meal p{font-size:15.5px;line-height:1.38}
-.food3{display:grid;grid-template-columns:1fr;gap:10px}
-.fc{border-radius:14px;padding:12px 14px;border:2px solid var(--ink)}
-.fc h3{font-size:17px;margin-bottom:4px}
-.fc p{font-size:15px;line-height:1.45}
-.fc.g{background:var(--teal-l)}.fc.y{background:#F8E7BF}.fc.r{background:#F5D3CB}
-.note{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.45}
-.note b{color:var(--mus)}
-/* complications */
-.comp{display:flex;gap:14px;padding:14px 0;border-top:1.5px dashed var(--line)}
-.comp:first-of-type{border-top:0}
-.ic{flex:0 0 46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px}
-.ic.r{background:var(--red);color:#fff}.ic.y{background:var(--mus)}
-.comp h3{font-size:19px}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:3px}
-.tag.r{background:var(--red);color:#fff}.tag.y{background:var(--mus)}
-.comp p{font-size:15.5px;line-height:1.4;margin-top:3px}
-.comp .his{font-family:Caveat;font-size:22px;line-height:1.1;margin-top:4px}
-.comp .his.r{color:var(--red)}.comp .his.y{color:#A86F00}
-.warn{border:2.5px solid var(--red);background:#FBE9E4;border-radius:14px;padding:14px 16px}
-.warn h3{color:var(--red);font-size:19px;margin-bottom:6px}
-.warn ul{margin-left:18px;font-size:15.5px;line-height:1.5}
-.src{font-size:12px;color:var(--soft);margin-top:22px;line-height:1.4}
-/* tab bar */
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-nav .in{max-width:480px;margin:0 auto;display:flex}
-nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 12px 'Atkinson Hyperlegible';color:var(--soft);cursor:pointer;padding:4px 0}
-nav button svg{width:26px;height:26px}
-nav button.on{color:var(--ink)}
-nav button.on .pill{background:var(--mus)}
-.pill{padding:3px 14px;border-radius:20px;display:flex}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.ch h2{margin:0;font-size:26px}
+.nb{width:58px;height:58px;border-radius:50%;background:var(--sun-l);font-size:34px;line-height:1}.nb:disabled{opacity:.3}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.dow{font-weight:700;color:var(--soft);font-size:18px}
+.day{aspect-ratio:1;border-radius:14px;font:700 21px/1 'Baloo 2',sans-serif;padding:0;display:grid;place-items:center;border:3px solid transparent}
+button.day{background:#F1F4F8}.day.part{background:var(--sun)}button.day.full{background:var(--go);color:#fff}
+button.day:disabled{background:none;color:#66707F;cursor:default}.day.today{border-color:var(--ink)}.day.sel{outline:4px solid var(--blue);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:19px}.leg i{display:inline-block;width:22px;height:22px;border-radius:6px;margin-right:8px;vertical-align:-3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.stats div{background:var(--sun-l);border-radius:22px;padding:14px;text-align:center}.stats img{width:62px;margin:auto}.stats b{display:block;font:800 40px/1 'Baloo 2',sans-serif}
+
+/* tiles */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.seg button{min-height:78px;border-radius:22px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:27px;background:#fff}
+.seg img{width:42px}.seg .on img,.lh img{background:#fff;border-radius:12px;padding:3px}.seg .on[data-s=do]{background:var(--go);color:#fff;border-color:var(--go)}.seg .on[data-s=no]{background:var(--stop);color:#fff;border-color:var(--stop)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+.tiles h3{font-size:22px;margin-top:10px}.tiles p{font-size:18px;line-height:1.3;color:var(--soft);margin-top:4px}
+#noList{--hue-l:var(--stop-l)}
+.alarm{background:var(--stop);color:#fff;margin-top:34px;padding-block:28px}
+.alarm h2{display:flex;align-items:center;gap:14px}.alarm h2 img{width:84px}
+.alarm .r{display:grid;grid-template-columns:116px 1fr;gap:16px;align-items:center;background:#fff;color:var(--ink);border-radius:20px;padding:10px;margin-bottom:10px;font-size:21px;font-weight:600;line-height:1.25;--hue-l:var(--stop-l)}
+.alarm .pic{border-radius:14px}.alarm .low{background:var(--sun-l)}
+
+/* food */
+.dish{width:min(100%,370px);margin:0 auto;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #C9D1DC,0 0 0 16px #fff,0 0 0 19px #C9D1DC,0 14px 34px 16px #16202e33;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:7px;overflow:hidden}
+.dish div{position:relative;overflow:hidden}.dish div:first-child{grid-row:span 2}.dish img{width:100%;height:100%;object-fit:cover}
+.dish b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:3px 12px;font:800 22px/1.15 'Baloo 2',sans-serif;text-align:center}
+.dw{padding:22px}
+.key{display:grid;gap:12px;margin-top:20px}.key p{background:var(--food-l);border-radius:18px;padding:12px 16px}.key b{display:block;font:700 23px/1.2 'Baloo 2',sans-serif}
+.eat{background:var(--ink);color:#fff;margin-top:34px;padding-block:28px}.eat .rowp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;margin-block:14px;text-align:center;font-size:16px;line-height:1.15}.eat .rowp img{border-radius:50%;aspect-ratio:1;object-fit:cover;margin:0 auto 6px;border:3px solid #fff}.eat .s img{width:70%}
+.meal{border-radius:26px;background:var(--food-l);padding:16px;margin-bottom:18px}
+.meal header{display:flex;align-items:center;gap:12px;margin-bottom:12px}.meal header img{width:58px}.meal header h3{font-size:27px;font-weight:800}.meal header p{font-size:20px;font-weight:600;color:var(--soft)}
+.pick{font-weight:700;margin:12px 0 8px;font-size:20px}
+.foods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;text-align:center;font-weight:600;font-size:18px;line-height:1.15}
+.f{position:relative}.f>.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;margin-bottom:7px}.f .art{object-fit:contain;background:var(--art,#E3F5DA);padding:10%}
+.list .f>.ph{border:4px solid var(--c)}.list .f>.bd{position:absolute;right:-5px;top:-7px;width:38px;background:#fff;border-radius:11px;padding:2px}
+.lh{display:flex;align-items:center;gap:12px;border-radius:20px;background:var(--c);color:var(--ct,#fff);padding:10px 16px;margin-bottom:16px}.lh h2{margin:0;font-size:28px}.lh img{width:48px}
+
+/* exercise */
+.vid{background:#000;border-radius:24px;overflow:hidden;position:relative}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.start{width:100%;min-height:74px;background:var(--pink);color:#fff;border-radius:20px;margin-top:14px;font-size:27px;display:flex;align-items:center;justify-content:center;gap:14px}
+.playing .play::before{margin:0;width:20px;height:22px;border:solid var(--pink);border-width:0 7px}
+.mv{text-align:left;width:100%;padding:0}.mv img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}.mv span{display:block;margin-top:8px;font-size:22px}.mv small{font:600 18px Mukta,sans-serif;color:var(--pink)}
+
+/* body */
+.map{position:relative;aspect-ratio:1/1.12;max-width:440px;margin:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .man{position:absolute;left:0;top:4%;width:100%}
+.org{position:absolute;width:29%;padding:0;text-align:center;font-size:20px}
+.org span{display:block;background:#fff;border:5px solid var(--c);border-radius:50%;aspect-ratio:1;padding:14%;margin-bottom:2px}
+.org img{width:100%;height:100%;object-fit:contain}
+.key2{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;margin-bottom:10px}.key2 i{display:inline-block;width:24px;height:24px;border-radius:50%;border:6px solid var(--c);vertical-align:-5px;margin-right:8px}
+.red{--c:var(--stop)}.yel{--c:#F2A900}
+.comp{border:3px solid var(--line);border-radius:26px;overflow:hidden;margin-bottom:18px}
+.comp .pic{border-radius:0;aspect-ratio:2/1}.comp.red .pic{background:var(--stop-l)}.comp.yel .pic{background:var(--sun-l)}
+.comp .b{padding:16px}.comp h3{font-size:27px;font-weight:800}.tag{display:inline-block;font-weight:700;font-size:18px;border-radius:12px;padding:3px 12px;margin-bottom:6px}
+.red .tag{background:var(--stop);color:#fff}.yel .tag{background:var(--sun)}
+.you{margin-top:12px;background:var(--blue-l);border-radius:16px;padding:12px 14px;font-weight:600}
+details.src{margin-top:26px;font-size:16px;color:var(--soft)}.src summary{background:#F1F4F8;color:var(--ink);font-size:19px}.src p{margin-top:10px;overflow-wrap:anywhere}.src a{color:#123F9B}
+
+/* bottom bar */
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:3px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:9}
+nav div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+nav button{font:700 16px/1.1 Mukta,Arial,sans-serif;border-radius:16px;padding:6px 0 7px;min-height:70px}
+nav img{width:38px;margin:0 auto 4px}nav .on{background:var(--ink);color:#fff}
+#sync{text-align:center;font-size:17px;color:var(--soft);margin-top:16px}
+@media(max-width:345px){.tiles{grid-template-columns:1fr}.foods{grid-template-columns:1fr 1fr}nav button{font-size:14px}h1{font-size:31px}}
+@media(prefers-reduced-motion:no-preference){.bloom.done{animation:sw .7s ease-out}@keyframes sw{0%{transform:scale(.3) rotate(-30deg)}60%{transform:scale(1.12) rotate(8deg)}100%{transform:none}}}
 </style></head>
 <body>
-<div class="app">
-  <header>
-    <div class="hi" id="greet">Good morning</div>
-    <h1 id="title">Today</h1>
-  </header>
 
-  <!-- TAB 1: TODAY -->
-  <section class="tab on" id="t-today">
-    <div class="sec card">
-      <div class="cal-head">
-        <button class="navb" id="prev" aria-label="Previous month">‹</button>
-        <h2 id="month">Month</h2>
-        <button class="navb" id="next" aria-label="Next month">›</button>
-      </div>
+<section class="tab on" id="t-today">
+  <div class="hero" id="hero">
+    <svg class="garland" viewBox="0 0 390 84" aria-hidden="true" id="garland"></svg>
+    <img class="sky" id="sky" src="p/sun.webp" alt="">
+    <div class="in"><div class="t"><h1 id="greet">Good morning, Jyotiba</h1><p id="date"></p></div><img class="who" src="p/oldman.webp" alt=""></div>
+  </div>
+  <div class="in">
+    <div class="progress big" id="prog" role="status">0 of 3 done</div>
+    <div class="sec"><h2 id="listTitle">Do these 3 things today</h2><div id="tasks"></div><p id="sync"></p></div>
+    <button class="go" data-go="move"><img src="moves/poster.webp" alt="An older woman exercising in a chair beside a trainer"><span class="big"><i class="play"></i>Exercise in your chair</span></button>
+    <div class="sec">
+      <div class="ch"><button class="nb" id="prev" aria-label="Month before">‹</button><h2 id="month">Month</h2><button class="nb" id="next" aria-label="Next month">›</button></div>
       <div class="grid" id="grid"></div>
-      <div class="legend"><span><i style="background:var(--teal)"></i>All done</span><span><i style="background:#F6DFA8"></i>Some done</span><span><i style="border:1.5px solid var(--ink)"></i>Today</span></div>
+      <div class="leg"><span><i style="background:var(--go)"></i>All done</span><span><i style="background:var(--sun)"></i>Some done</span><span><i style="border:3px solid var(--ink)"></i>Today</span></div>
+      <div class="stats"><div><img src="p/trophy.webp" alt=""><b id="streak">0</b>days in a row</div><div><img src="p/star.webp" alt=""><b id="monthPct">0%</b>done this month</div></div>
     </div>
+  </div>
+</section>
 
-    <div class="streak">
-      <div class="card"><b id="streak">0</b><span>days in a row, all done</span></div>
-      <div class="card"><b id="monthPct">0%</b><span>of tasks done this month</span></div>
-    </div>
+<section class="tab" id="t-care">
+  <div class="hero"><div class="in"><div class="t"><h1>Look after yourself</h1><p>What to do, and what not to do</p></div><div class="who" data-pic="oldwoman:46,2,58 oldman:0,16,66"></div></div></div>
+  <div class="in sec">
+    <div class="seg"><button class="on" data-s="do" aria-pressed="true"><img src="p/check.webp" alt="">Do</button><button data-s="no" aria-pressed="false"><img src="p/cross.webp" alt="">Don't</button></div>
+    <div class="tiles" id="doList"></div><div class="tiles" id="noList" hidden></div>
+  </div>
+  <div class="alarm"><div class="in"><h2><img src="p/ambulance.webp" alt="">Go to the hospital today if you have</h2><div id="alarm"></div></div></div>
+</section>
 
-    <div class="sec">
-      <h2 id="listTitle">Today's checklist</h2>
-      <div class="card" id="list">
-        <div class="task" data-k="medM">
-          <div class="box"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="time">Morning, after breakfast</div><h3>Take diabetes medicine</h3><p>Exactly as the doctor prescribed. Never skip, even if he feels fine.</p></div>
-        </div>
-        <div class="task" data-k="medN">
-          <div class="box"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="time">Night, after dinner</div><h3>Take diabetes medicine</h3><p>Also his heart medicines, if the doctor gave them.</p></div>
-        </div>
-        <div class="task" data-k="wound">
-          <div class="box"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="time">Once a day</div><h3>Wound care</h3><p>Clean and dress the operated foot, then check both feet.</p>
-            <details onclick="event.stopPropagation()"><summary>Show the steps</summary>
-              <ol>
-                <li>Wash hands with soap.</li>
-                <li>Remove the old dressing gently.</li>
-                <li>Clean the wound with saline or the solution the nurse gave.</li>
-                <li>Pat dry. Put on a new clean dressing.</li>
-                <li>Check both feet with a mirror: cuts, blisters, redness.</li>
-                <li>Pus, bad smell, spreading redness or fever? Go to the clinic today.</li>
-              </ol>
-            </details>
-          </div>
-        </div>
-      </div>
-      <div class="alldone" id="alldone"><span class="hand">All done today. Well done, Jyotiba!</span></div>
-    </div>
-  </section>
+<section class="tab" id="t-diet">
+  <div class="hero"><div class="in"><div class="t"><h1>Eat well, heal well</h1><p>Fill your plate like this</p></div><div class="who" data-pic="oldman:4,-4,74 curry:42,44,62"></div></div></div>
+  <div class="in sec">
+    <div class="dw"><div class="dish" role="img" aria-label="A plate: half vegetables, a quarter roti, a quarter dal"><div><img src="food/sabzi.webp" alt=""><b>Half<br>sabzi</b></div><div><img src="food/jowar.webp" alt=""><b>¼<br>roti</b></div><div><img src="food/dal.webp" alt=""><b>¼<br>dal</b></div></div></div>
+    <div class="key"><p><b>Half: vegetables</b>Sabzi, palya, salad, methi, cabbage, beans, bhindi</p><p><b>A quarter: grains</b>Jowar or bajra roti, ragi, a little rice</p><p><b>A quarter: protein</b>Dal, chana, curd, paneer, egg, fish</p></div>
+  </div>
+  <div class="eat"><div class="in"><h2>Don't starve. Food heals your wound.</h2>
+    <div class="rowp"><div><img src="food/poha.webp" alt="">Breakfast</div><div class="s"><img src="food/guava.webp" alt="">Snack</div><div><img src="food/dal.webp" alt="">Lunch</div><div class="s"><img src="food/sprouts.webp" alt="">Snack</div><div><img src="food/jowar.webp" alt="">Dinner</div></div>
+    <p>Eat <b>3 meals and 2 small snacks</b> every day. Add dal or an egg to every meal. You eat about 1,000 kcal a day, but you need about 2,400.</p></div></div>
+  <div class="in"><div class="sec"><h2>Your meals for the day</h2><div id="meals"></div></div><div id="lists"></div></div>
+</section>
 
-  <!-- TAB 2: DO & DON'T -->
-  <section class="tab" id="t-dodont">
-    <div class="sec">
-      <div class="seg"><button class="on" data-s="do">Do</button><button data-s="no">Don't</button></div>
-      <div class="card" id="doList">
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Check both feet every day</b><span>Use a mirror, or ask his wife to look. Look for cuts, blisters, redness and swelling.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Wash and dry feet daily</b><span>Lukewarm water. Dry well, especially between the toes.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Bathe every day</b><span>Wear clean clothes and clean socks every day.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Wear soft, closed footwear</b><span>Even inside the house. Check inside the shoe before wearing it.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Take medicines on time</b><span>Every day, as prescribed.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Check blood sugar</b><span>Write the readings down and bring them to the clinic.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Use the walking aid</b><span>Keep weight off the operated foot until the doctor says it is healed.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Move every day</b><span>Simple seated exercises, and short walks once the wound heals.</span></div></div>
-        <div class="dd"><div class="mark mk-do">✓</div><div><b>Keep every clinic appointment</b><span>Eye, urine and foot checks every year.</span></div></div>
-      </div>
-      <div class="card" id="noList" style="display:none">
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Never walk barefoot</b><span>Not outside, not at home, not even to the toilet.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't skip medicine</b><span>High sugar slows healing, even when he feels fine.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't use hot water bottles or heaters on the feet</b><span>Numb feet cannot feel burns. Test bath water with the elbow.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't cut corns or calluses yourself</b><span>Show them to the doctor or nurse.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't let the dressing get wet or dirty</b><span>Change it if it does.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't ignore a new wound</b><span>Even a small cut needs attention today.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't smoke, and avoid alcohol</b><span>Beer raises sugar and adds empty calories.</span></div></div>
-        <div class="dd"><div class="mark mk-no">✕</div><div><b>Don't sit for hours</b><span>Get up and move every hour.</span></div></div>
-      </div>
-    </div>
-    <div class="sec warn">
-      <h3>Go to the hospital today if</h3>
-      <ul>
-        <li>The wound has pus, a bad smell or spreading redness</li>
-        <li>He has fever or chills</li>
-        <li>There is chest pain, sweating or breathlessness</li>
-        <li>He is shaky, sweaty or confused (low sugar): give sugar or juice first</li>
-      </ul>
-    </div>
-  </section>
+<section class="tab" id="t-move">
+  <div class="hero"><div class="in"><div class="t"><h1>Exercise in your chair</h1><p>6 minutes, sitting down</p></div><div class="who" data-pic="chair:34,18,64 raise:2,2,72"></div></div></div>
+  <div class="in">
+    <div class="sec"><div class="vid"><video id="vid" src="exercise.mp4" poster="moves/poster.webp" controls playsinline preload="metadata" aria-label="Six minute chair exercise video"></video></div>
+      <button class="start" id="start"><i class="play"></i><span>Start exercise</span></button>
+      <p style="margin-top:14px;font-weight:600">Stay in your chair. Copy the lady in black, who is sitting down.</p></div>
+    <div class="sec"><h2>Before you start</h2><div class="tiles" id="before"></div></div>
+    <div class="sec"><h2>Tap a picture to see that move</h2><div class="tiles" id="moves"></div></div>
+  </div>
+  <div class="alarm"><div class="in"><h2>Stop and rest if you feel</h2><div id="stop"></div></div></div>
+</section>
 
-  <!-- TAB 3: DIET -->
-  <section class="tab" id="t-diet">
-    <div class="sec card">
-      <h2>The diabetes plate</h2>
-      <div class="plate">
-        <svg viewBox="0 0 150 150" aria-label="Plate: half vegetables, quarter grains, quarter protein">
-          <circle cx="75" cy="75" r="70" fill="#fff" stroke="#1F1A17" stroke-width="3"/>
-          <path d="M75,75 L75,10 A65,65 0 0,0 75,140 Z" fill="#7FB069"/>
-          <path d="M75,75 L75,10 A65,65 0 0,1 140,75 Z" fill="#E3A42B"/>
-          <path d="M75,75 L140,75 A65,65 0 0,1 75,140 Z" fill="#C8607A"/>
-          <g stroke="#1F1A17" stroke-width="3"><line x1="75" y1="8" x2="75" y2="142"/><line x1="75" y1="75" x2="142" y2="75"/></g>
-          <text x="44" y="80" font-family="Bricolage Grotesque" font-weight="800" font-size="13" text-anchor="middle" fill="#1F1A17">½</text>
-          <text x="104" y="50" font-family="Bricolage Grotesque" font-weight="800" font-size="13" text-anchor="middle">¼</text>
-          <text x="104" y="108" font-family="Bricolage Grotesque" font-weight="800" font-size="13" text-anchor="middle" fill="#fff">¼</text>
-        </svg>
-        <ul>
-          <li style="--c:#7FB069"><b>Half: vegetables.</b> Sabzi, palya, salad, methi, cabbage, beans, bhindi.</li>
-          <li style="--c:#E3A42B"><b>Quarter: grains.</b> Jowar or bajra roti, ragi, a little rice.</li>
-          <li style="--c:#C8607A"><b>Quarter: protein.</b> Dal, chana, curd, paneer, egg, fish.</li>
-        </ul>
-      </div>
-    </div>
+<section class="tab" id="t-comp">
+  <div class="hero"><div class="in"><div class="t"><h1>Diabetes and your body</h1><p>Tap a picture to learn more</p></div><div class="who" data-pic="doctor:14,-2,78"></div></div></div>
+  <div class="in">
+    <div class="sec"><div class="map" id="map"></div><div class="key2" style="margin-top:16px"><span class="red"><i></i>Already happened</span><span class="yel"><i></i>Watch out</span></div>
+      <p>15 years of high sugar hurts the small blood vessels (eyes, kidneys, nerves) and the big ones (heart, brain, legs). Good care now protects what is left.</p></div>
+    <div class="sec" id="comps"></div>
+    <div class="sec"><h2>Your goals</h2><div class="tiles" id="goals"></div></div>
+    <details class="src"><summary>Sources and picture credits</summary>
+      <p>Medical content: Archith Boloor, Exam Preparatory Manual for Undergraduates: General Medicine (complications of diabetes). Malaysian CPG Management of Type 2 Diabetes Mellitus, 6th ed., 2020. This app is for education and does not replace the doctor's advice.</p>
+      <p>Illustrations: Microsoft Fluent Emoji (MIT licence). Food photos, cropped:</p><p id="credits"></p></details>
+  </div>
+</section>
 
-    <div class="sec note"><b>Don't starve.</b> He eats only about 1,000 kcal a day but needs about 2,400 kcal. The wound needs energy and protein to heal. Eat <b>3 meals + 2 small snacks</b>, and add dal or an egg to every meal.</div>
-
-    <div class="sec">
-      <h2>A day of meals</h2>
-      <div class="card">
-        <div class="meal"><div class="t">Breakfast<small>8 am</small></div><p>2 jowar rotis or a bowl of upma/poha with vegetables, and a cup of milk without sugar or a boiled egg</p></div>
-        <div class="meal"><div class="t">Snack<small>11 am</small></div><p>A handful of roasted chana or peanuts, or 1 guava</p></div>
-        <div class="meal"><div class="t">Lunch<small>1 pm</small></div><p>2 jowar rotis, a big bowl of sabzi, a bowl of dal, salad, buttermilk</p></div>
-        <div class="meal"><div class="t">Snack<small>5 pm</small></div><p>Tea without sugar and sprouts chaat, or a small bowl of curd</p></div>
-        <div class="meal"><div class="t">Dinner<small>8 pm</small></div><p>2 rotis, sabzi, dal or egg/fish curry. Eat at least 2 hours before sleeping.</p></div>
-      </div>
-    </div>
-
-    <div class="sec food3">
-      <div class="fc g"><h3>Eat freely</h3><p>Leafy greens, methi, bhindi, cabbage, cucumber, tomato, bitter gourd, sprouts, buttermilk, water</p></div>
-      <div class="fc y"><h3>Eat in small amounts</h3><p>Jowar, bajra, ragi, wheat roti, rice, potato, banana, mango, groundnut oil (about 3 to 4 tsp a day)</p></div>
-      <div class="fc r"><h3>Avoid</h3><p>Sugar, jaggery, sweets (laddu, jalebi), sugary tea, cold drinks, fruit juice, fried snacks (bhajji, vada), maida, beer</p></div>
-    </div>
-  </section>
-
-  <!-- TAB 4: COMPLICATIONS -->
-  <section class="tab" id="t-comp">
-    <div class="sec"><p style="font-size:16px;line-height:1.45">15 years of high sugar damage the <b>small</b> blood vessels (eyes, kidneys, nerves) and the <b>large</b> ones (heart, brain, legs). <span style="color:var(--red);font-weight:700">Red</span> means it has already happened to him. <span style="color:#A86F00;font-weight:700">Yellow</span> means watch out.</p></div>
-    <div class="card">
-      <div class="comp"><div class="ic r">1</div><div><h3>Foot gangrene <span class="tag r">Happened</span></h3><p>Numb feet and poor blood flow let a small wound become infected, then gangrene.</p><div class="his r">Main problem: 4 toes removed, 2 months ago.</div></div></div>
-      <div class="comp"><div class="ic r">2</div><div><h3>Heart attack <span class="tag r">Happened</span></h3><p>Hard, narrow heart vessels. The most common cause of death in diabetes.</p><div class="his r">Heart attack 2 years ago.</div></div></div>
-      <div class="comp"><div class="ic y">3</div><div><h3>Eyes: retinopathy <span class="tag y">Suspected</span></h3><p>Tiny vessels in the eye leak and bleed. This can lead to blindness.</p><div class="his y">Blurry for 2 months. Needs an eye check.</div></div></div>
-      <div class="comp"><div class="ic y">4</div><div><h3>Nerves: neuropathy <span class="tag y">Watch out</span></h3><p>Feet slowly lose feeling, so cuts and burns are not felt.</p><div class="his y">He walks barefoot. Wear footwear always.</div></div></div>
-      <div class="comp"><div class="ic y">5</div><div><h3>Kidneys: nephropathy <span class="tag y">Watch out</span></h3><p>No pain at first. Only a urine test catches it early.</p><div class="his y">Urine and blood test every year.</div></div></div>
-      <div class="comp"><div class="ic y">6</div><div><h3>Brain: stroke <span class="tag y">Watch out</span></h3><p>Hard vessels in the brain can block or burst.</p><div class="his y">His BP is 140/80. Aim for 130/80 or lower.</div></div></div>
-    </div>
-    <div class="sec card">
-      <h2 style="font-size:20px">Targets to protect what is left</h2>
-      <p style="font-size:15.5px;line-height:1.6;margin-top:4px">HbA1c: <b>7% or lower</b><br>Blood pressure: <b>130/80 or lower</b><br>Feet: <b>checked every day</b><br>Eyes, urine, feet: <b>checked every year</b></p>
-    </div>
-    <p class="src">Sources: Archith Boloor, Exam Preparatory Manual for Undergraduates: General Medicine (complications of diabetes). Malaysian CPG Management of Type 2 Diabetes Mellitus, 6th ed., 2020. This app is for education and does not replace the doctor's advice.</p>
-  </section>
-</div>
-
-<nav><div class="in">
-  <button class="on" data-t="today"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 15l2 2 4-4"/></svg></span>Today</button>
-  <button data-t="dodont"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2.5 2.5L11 5M4 17l2.5 2.5L11 15"/><path d="M14 7h6M14 17h6"/></svg></span>Do &amp; Don't</button>
-  <button data-t="diet"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 5v16M12 13h8"/></svg></span>Diet</button>
-  <button data-t="comp"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>Complications</button>
+<nav aria-label="Main"><div>
+  <button class="on" data-go="today" aria-current="page"><img src="p/calendar.webp" alt="">Today</button><button data-go="care"><img src="p/foot.webp" alt="">Care</button><button data-go="diet"><img src="p/curry.webp" alt="">Food</button><button data-go="move"><img src="p/chair.webp" alt="">Exercise</button><button data-go="comp"><img src="p/heart.webp" alt="">Body</button>
 </div></nav>
 
 <script>
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const SVG=new Set(['walker','meter','kidneys','hotbag','water','dressing','saline','no']);
+const src=n=>`p/${n}.${SVG.has(n)?'svg':'webp'}`;
+// a scene is "name:left,top,width[,rotation]" in percent of a 4:3 tile
+const layers=s=>s.split(' ').map(x=>{const [n,v]=x.split(':'),[l,t,w,r=0]=v.split(',');return `<img src="${src(n)}" alt="" style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)">`}).join('');
+const pic=(s,c='')=>`<div class="pic ${c}">${layers(s)}</div>`;
+
+const TASKS=[
+ {k:'medM',t:'Morning medicine',w:'After breakfast',p:'Exactly as the doctor told you. Never skip, even if you feel fine.',s:'sun:36,-8,72 pill:10,34,62'},
+ {k:'medN',t:'Night medicine',w:'After dinner',p:'Also your heart medicines, if the doctor gave them.',s:'moon:40,-4,58 pill:10,34,62',bg:'#D9DEFA'},
+ {k:'wound',t:'Wound care',w:'Once a day',p:'Clean and dress the operated foot, then check both feet.',s:'foot:4,20,72 bandage:46,34,48',bg:'#DDF3E3'}];
+const STEPS=[['Wash your hands with soap','palms:10,28,62 soap:44,-2,46'],['Take off the old dressing gently','foot:6,20,62 bandage:52,0,44,20'],['Clean the wound with saline, or what the nurse gave','saline:2,8,58 foot:44,26,52 droplets:42,0,32'],['Pat dry. Put on a new, clean dressing','foot:2,22,62 dressing:48,16,50'],['Check both feet with a mirror: cuts, blisters, redness','foot:0,22,56 mirror:50,2,50'],['Pus, bad smell, spreading redness or fever? Go to the clinic today','hospital:42,6,56 fever:2,30,48']];
+const DO=[['Check both feet every day','Use a mirror, or ask your wife. Look for cuts, blisters, redness, swelling.','foot:0,22,56 mirror:50,2,50'],['Wash and dry your feet','Lukewarm water. Dry well between the toes.','foot:2,18,58 soap:56,36,40 droplets:50,-4,38'],['Bathe every day','Then clean clothes and clean socks.','bath:2,0,70 socks:58,38,42'],['Wear soft, closed shoes','Even inside the house. Look inside the shoe first.','house:52,2,44 shoe:2,14,60'],['Take medicine on time','Every day, as the doctor told you.','bell:42,2,54 pill:2,32,54'],['Check your blood sugar','Write it down. Bring it to the clinic.','meter:8,4,62 drop:56,34,36'],['Use your walking aid','Keep weight off the operated foot until the doctor says it is healed.','walker:18,4,68'],['Move every day','Chair exercises now. Short walks once the wound heals.','chair:36,8,60 raise:6,4,66'],['Keep every clinic visit','Eye, urine and foot checks every year.','doctor:36,4,66 calendar:2,40,42']];
+const NO=[['Never walk barefoot','Not outside, not at home, not even to the toilet.','foot:23,14,54 no:15,4,70'],['Don\'t skip medicine','High sugar slows healing, even when you feel fine.','pill:4,16,56 check:58,28,36'],['No hot water bottle or heater on feet','Numb feet cannot feel burns. Test bath water with your elbow.','hotbag:25,14,50 no:15,4,70'],['Don\'t cut corns yourself','Show them to the doctor or nurse.','scissors:26,16,48 no:15,4,70'],['Don\'t let the dressing get wet','Or dirty. Change it if it does.','dressing:0,18,56 droplets:61,24,30 no:54,14,44'],['Don\'t ignore a new wound','Even a small cut needs care today.','foot:0,28,48 drop:4,2,26 doctor:46,16,54'],['Don\'t smoke. Avoid alcohol.','Beer raises your sugar.','cig:12,24,38 beer:50,22,38 no:15,4,70'],['Don\'t sit for hours','Get up and move every hour.','couch:22,10,56 no:15,4,70']];
+const ALARM=[['Pus, bad smell or spreading redness in the wound','foot:2,14,60 microbe:52,4,46'],['Fever or chills','fever:18,8,64'],['Chest pain, sweating or short of breath','heart:2,8,58 lungs:46,28,52'],['<b>Shaky, sweaty or confused?</b> This can be low sugar. Take sugar or juice first, then go.','dizzy:2,8,56 juice:50,26,50',1]];
+const STOP=[['Chest pain','heart:18,6,64'],['Dizzy or short of breath','dizzy:2,8,56 lungs:48,28,50'],['Pain or bleeding in the foot','foot:2,10,64 drop:62,4,34']];
+const BEFORE=[['Ask the doctor first','Your heart and your foot must be ready.','doctor:16,4,70'],['A strong chair','No wheels. Against the wall.','chair:18,4,66'],['Shoes on','Never barefoot.','shoe:16,8,68'],['Water close by','Drink a little after.','water:20,6,62']];
+const MOVES=[['warm','Warm up',5],['arms','Arms up',78],['side','Reach sideways',110],['sky','Reach for the sky',136.5],['circle','Make a circle',169],['push','Push forward',195],['stretch','Slow stretch',225]];
+const F={jowar:'Jowar roti',chapati:'Wheat roti',upma:'Upma',poha:'Poha',milk:'Milk, no sugar',egg:'Boiled egg',peanut:'Peanuts',guava:'1 guava',sabzi:'Sabzi, big bowl',bhindi:'Bhindi',dal:'Dal',salad:'Salad',chaas:'Buttermilk',chai:'Tea, no sugar',sprouts:'Sprouts chaat',curd:'Curd',fish:'Fish curry'};
+const MEALS=[['Breakfast','8 am','sunface',[['Pick one, with vegetables',[['jowar','2 jowar rotis'],'upma','poha']],['And one of these',['milk','egg']]]],
+ ['Snack','11 am','hotdrink',[['A handful, or one fruit',[['peanut','Peanuts or roasted chana'],'guava']]]],
+ ['Lunch','1 pm','sun',[['Eat all of these',[['jowar','2 jowar rotis'],'sabzi','dal','salad','chaas']]]],
+ ['Snack','5 pm','cloud',[['Tea, and one of these',['chai','sprouts',['curd','Small bowl of curd']]]]],
+ ['Dinner','8 pm','moon',[['Eat 2 hours before you sleep',[['chapati','2 rotis'],'sabzi']],['And one of these',['dal',['egg','Egg curry'],'fish']]]]];
+const LISTS=[['Eat freely','check','#157A43','#fff',[['@leafy','Leafy greens, methi'],'bhindi',['cabbage','Cabbage'],['cucumber','Cucumber'],['tomato','Tomato'],['gourd','Bitter gourd'],['sprouts','Sprouts'],'chaas',['@water','Water']]],
+ ['Eat only a little','warning','#FFC62B','#16202E',[['jowar','Jowar, bajra roti'],'chapati',['ragi','Ragi'],['rice','Rice'],['potato','Potato'],['banana','Banana'],['mango','Mango'],['oil','Groundnut oil, 3 to 4 tsp a day']]],
+ ['Do not eat','cross','#C42032','#fff',[['sugar','Sugar'],['jaggery','Jaggery'],['laddu','Laddu'],['jalebi','Jalebi'],['chai','Tea with sugar'],['cola','Cold drinks'],['juice','Fruit juice'],['bhajji','Bhajji'],['vada','Vada'],['maida','Maida'],['beer','Beer']]]];
+const COMPS=[['foot','Foot','red','Foot gangrene','Numb feet and poor blood flow let a small wound turn into a bad infection.','4 toes were removed 2 months ago. This is the main thing to protect now.','foot:20,-4,44 bandage:46,26,26',[0,68]],
+ ['heart','Heart','red','Heart attack','The heart\'s blood vessels became hard and narrow.','You had a heart attack 2 years ago. Take your heart medicines every day.','heart:27,4,46',[71,34.5]],
+ ['eye','Eyes','yel','Weak eyes','Tiny vessels in the eye leak and bleed. This can lead to blindness.','Your eyes have been blurry for 2 months. You need an eye check.','eye:14,10,40 glasses:48,16,40',[0,1]],
+ ['bolt','Nerves','yel','Numb nerves','Feet slowly lose feeling, so you do not feel cuts and burns.','You like to walk barefoot. Please wear footwear always.','bolt:18,8,40 foot:46,12,40',[71,68.1]],
+ ['kidneys','Kidneys','yel','Weak kidneys','There is no pain at first. Only a urine test finds it early.','Have a urine and blood test every year.','kidneys:14,8,42 testtube:54,12,36',[0,34.5]],
+ ['brain','Brain','yel','Stroke','Hard vessels in the brain can block or burst.','Your blood pressure is 140/80. Aim for 130/80 or lower.','brain:27,2,46',[71,1]]];
+const GOALS=[['HbA1c 7% or lower','3-month sugar test','testtube:4,6,58 drop:54,30,40'],['Blood pressure 130/80 or lower','','heart:4,8,58 steth:48,24,50'],['Feet checked every day','','foot:0,22,56 mirror:50,2,50'],['Eyes, urine and feet checked every year','','eye:4,14,50 calendar:50,24,48']];
+const CREDITS=/*CREDITS*/{"poha": ["SIDDHESH", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=40689426"], "egg": ["Rameshng", "CC BY-SA 2.0", "https://www.flickr.com/photos/39107352@N08/5931056506"], "peanut": ["Chandapiwa Malema", "CC0", "https://commons.wikimedia.org/wiki/File:Roasted_peanuts_in_a_bowl.jpg"], "sabzi": ["sfllaw", "CC BY-SA 2.0", "https://www.flickr.com/photos/50642338@N00/245248681"], "bhindi": ["rovingI", "CC BY 2.0", "https://www.flickr.com/photos/70522326@N00/1278119649"], "dal": ["AugustineKajur", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/Special:Redirect/page/102245001"], "sprouts": ["Abhijit Patil", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"], "cucumber": ["grongar", "CC BY 2.0", "https://www.flickr.com/photos/70757891@N00/6019669203"], "gourd": ["Salil Kumar Mukherjee", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=106528629"], "jowar": ["Hemal0105", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bhakri_1.jpg"], "chapati": ["KittyKaht from Hong Kong, Hong Kong", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"], "upma": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"], "milk": ["NIAID", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"], "guava": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"], "salad": ["Charles Haynes", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Kachumbari.jpg"], "chaas": ["Ukko-wc", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg"], "chai": ["Dadhichbittu007", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"], "curd": ["Goumisao", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Curd_in_a_traditional_Manipuri_earthen_pot.JPG"], "fish": ["Ferdous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ilish_fish_curry_in_Bangladesh_.jpg"], "cabbage": ["fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm", "GFDL 1.2", "https://commons.wikimedia.org/wiki/File:Cabbage_and_cross_section_on_white.jpg"], "tomato": ["Softeis", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"], "rice": ["Ocdp", "CC0", "https://commons.wikimedia.org/wiki/File:Meshi_001.jpg"], "ragi": ["Vsigamany", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RAGI_MUDDE.JPG"], "potato": ["Scott Bauer, USDA ARS", "Public domain", "https://commons.wikimedia.org/wiki/File:Patates.jpg"], "banana": ["TimothyPilgrim", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg"], "mango": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"], "oil": ["emilee rader from Lansing, MI, USA", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:4_gallons_of_peanut_oil.jpg"], "sugar": ["Romain Behar", "Public domain", "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"], "jaggery": ["Sanjay ach", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg"], "laddu": ["Nandhinikandhasamy", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG"], "jalebi": ["Gpkp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg"], "cola": ["Cocktailmarler", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg"], "juice": ["rawpixel.com", "CC0", "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"], "bhajji": ["Babu iyer", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg"], "vada": ["Mdsmds0", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG"], "maida": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Maida_flour.jpg"], "beer": ["KOREA.NET - Official page of the Republic of Korea", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Jeju_beer_09_(cropped).jpg"]};
+
+const tile=(c)=>x=>`<div>${pic(x[2],c)}<h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div>`;
+const alarm=x=>`<div class="r ${x[2]?'low':''}">${pic(x[1])}<p>${x[0]}</p></div>`;
+const food=(x,b)=>{const [k,n]=Array.isArray(x)?x:[x,F[x]];return `<div class="f">${k[0]==='@'?`<img class="ph art" src="${src(k.slice(1))}" alt="">`:`<img class="ph" src="food/${k}.webp" alt="">`}${b?`<img class="bd" src="p/${b}.webp" alt="">`:''}${n}</div>`};
+all('[data-pic]').forEach(e=>e.innerHTML=pic(e.dataset.pic));
+$('tasks').innerHTML=TASKS.map(t=>`<article class="task" data-k="${t.k}"><div class="top"><div style="--hue-l:${t.bg||'#FFF1C4'}">${pic(t.s)}</div><div><p class="when">${t.w}</p><h3 style="font-size:27px">${t.t}</h3></div></div><p style="margin-top:10px">${t.p}</p>${t.k==='wound'?`<details><summary><img src="p/lens.webp" alt="">Show me how</summary><ol class="steps">${STEPS.map((s,i)=>`<li>${pic(s[1])}<div><span class="n">${i+1}</span>${s[0]}</div></li>`).join('')}</ol></details>`:''}<button class="tick" aria-pressed="false"><i><svg viewBox="0 0 20 20"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#157A43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></button></article>`).join('');
+$('doList').innerHTML=DO.map(tile()).join('');$('noList').innerHTML=NO.map(tile()).join('');
+$('alarm').innerHTML=ALARM.map(alarm).join('');$('stop').innerHTML=STOP.map(alarm).join('');
+$('before').innerHTML=BEFORE.map(tile()).join('');$('goals').innerHTML=GOALS.map(tile()).join('');
+$('moves').innerHTML=MOVES.map(m=>`<button class="mv" data-at="${m[2]}"><img src="moves/${m[0]}.webp" alt=""><span>${m[1]}</span><small>Tap to watch</small></button>`).join('');
+$('meals').innerHTML=MEALS.map(m=>`<div class="meal"><header><img src="p/${m[2]}.webp" alt=""><div><h3>${m[0]}</h3><p>${m[1]}</p></div></header>${m[3].map(g=>`<p class="pick">${g[0]}</p><div class="foods">${g[1].map(x=>food(x)).join('')}</div>`).join('')}</div>`).join('');
+$('lists').innerHTML=LISTS.map(l=>`<div class="sec list" style="--c:${l[2]};--ct:${l[3]}"><div class="lh"><img src="p/${l[1]}.webp" alt=""><h2>${l[0]}</h2></div><div class="foods">${l[4].map(x=>food(x,l[1])).join('')}</div></div>`).join('');
+const AIM={foot:[45,84],heart:[53,38],eye:[47.500,15.500],bolt:[55,72],kidneys:[46,49],brain:[52,12]};
+$('map').innerHTML=`<img class="man" src="p/stand.webp" alt=""><svg viewBox="0 0 100 112" aria-hidden="true">${COMPS.map(c=>`<path d="M${c[7][0]?72:28} ${(c[7][1]*1.12+14.5).toFixed(1)}L${AIM[c[0]][0]} ${AIM[c[0]][1]*1.12}" stroke="#16202E" stroke-width="1" stroke-dasharray="2.200 1.800" stroke-linecap="round"/><circle cx="${AIM[c[0]][0]}" cy="${AIM[c[0]][1]*1.12}" r="1.700" fill="#16202E"/>`).join('')}</svg>`+COMPS.map(c=>`<button class="org ${c[2]}" style="left:${c[7][0]}%;top:${c[7][1]}%" data-to="c-${c[0]}"><span><img src="${src(c[0])}" alt=""></span>${c[1]}</button>`).join('');
+$('comps').innerHTML=COMPS.map(c=>`<article class="comp ${c[2]}" id="c-${c[0]}">${pic(c[6])}<div class="b"><span class="tag">${c[2]==='red'?'Already happened':'Watch out'}</span><h3>${c[3]}</h3><p>${c[4]}</p><p class="you">${c[5]}</p></div></article>`).join('');
+Object.entries(CREDITS).forEach(([k,[by,lic,u]],i)=>{const a=document.createElement('a');a.href=u;a.textContent=`${k}: ${by} (${lic})`;$('credits').append(i?'; ':'',a)});
+{const leaf=[...Array(27)].map((_,i)=>{const x=i*15,y=12+Math.abs(Math.sin(i*Math.PI/6.5))*20;return `<circle cx="${x}" cy="${y.toFixed(1)}" r="9" fill="${i%2?'#F26A1B':'#FFF3C9'}" stroke="#C94E0C" stroke-opacity=".35"/><path d="M${x} ${(y+7).toFixed(1)}q6 9 0 16q-6-7 0-16" fill="#2C8F4A"/>`}).join('');
+$('garland').innerHTML=leaf+[70,195,320].map((x,i)=>`<g class="bloom" data-b="${TASKS[i].k}"><circle class="off" cx="${x}" cy="55" r="23" fill="#fff" fill-opacity=".8" stroke="#16202E" stroke-width="2.500" stroke-dasharray="5 5"/><image class="on" href="p/rosette.webp" x="${x-29}" y="26" width="58" height="58"/></g>`).join('')}
+
 const KEYS=['medM','medN','wound'];
-const TITLES={today:'Today',dodont:"Do & Don't",diet:'Indian diabetes diet',comp:'Complications'};
 let data={};try{data=JSON.parse(localStorage.getItem('jyotiba-care')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('jyotiba-care',JSON.stringify(data))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=new Date();today.setHours(0,0,0,0);
-let sel=new Date(today), view=new Date(today.getFullYear(),today.getMonth(),1);
+const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+let today=midnight(),sel=new Date(today),view=new Date(today.getFullYear(),today.getMonth(),1);
 const count=k=>KEYS.filter(x=>data[k]&&data[k][x]).length;
 
-function greet(){const h=new Date().getHours();document.getElementById('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Jyotiba';}
-
+function greet(){const h=new Date().getHours(),n=h>=19||h<5,e=h>=17&&!n;
+  $('greet').textContent=(h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':'Good evening')+', Jyotiba';
+  $('date').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('hero').className='hero'+(n?' night':e?' eve':'');$('sky').src=n?'p/moon.webp':'p/sun.webp'}
 function renderCal(){
-  const g=document.getElementById('grid');g.innerHTML='';
-  ['S','M','T','W','T','F','S'].forEach(d=>g.insertAdjacentHTML('beforeend',`<div class="dow">${d}</div>`));
-  document.getElementById('month').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-  const first=view.getDay(), days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
-  for(let i=0;i<first;i++)g.insertAdjacentHTML('beforeend','<div class="day blank"></div>');
+  const g=$('grid');g.innerHTML='SMTWTFS'.split('').map(d=>`<div class="dow">${d}</div>`).join('');
+  $('month').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>today;
+  const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=0;i<view.getDay();i++)g.append(document.createElement('div'));
   for(let d=1;d<=days;d++){
-    const dt=new Date(view.getFullYear(),view.getMonth(),d),k=iso(dt),c=count(k);
-    const b=document.createElement('button');b.className='day';b.textContent=d;
-    if(c===KEYS.length)b.classList.add('full');else if(c>0)b.classList.add('part');else if(dt<today)b.classList.add('miss');
-    if(+dt===+today)b.classList.add('today');
-    if(+dt===+sel)b.classList.add('sel');
-    if(dt>today){b.disabled=true;b.style.opacity=.45;b.style.cursor='default'}
-    else b.onclick=()=>{sel=dt;render()};
-    g.appendChild(b);
-  }
+    const dt=new Date(view.getFullYear(),view.getMonth(),d),c=count(iso(dt)),b=document.createElement('button');
+    b.className='day'+(c===3?' full':c?' part':'')+(+dt===+today?' today':'')+(+dt===+sel?' sel':'');b.textContent=d;
+    b.setAttribute('aria-label',dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', '+c+' of 3 done');
+    if(dt>today)b.disabled=true;else b.onclick=()=>{sel=dt;render();if(+dt!==+today)$('listTitle').scrollIntoView({block:'start'})};
+    g.append(b)}
 }
 function renderList(){
-  const k=iso(sel),isToday=+sel===+today;
-  document.getElementById('listTitle').textContent=isToday?"Today's checklist":sel.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
-  document.querySelectorAll('.task').forEach(t=>t.classList.toggle('done',!!(data[k]&&data[k][t.dataset.k])));
-  document.getElementById('alldone').classList.toggle('show',count(k)===KEYS.length);
+  const k=iso(sel),c=count(k),now=+sel===+today,day=sel.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  $('listTitle').textContent=now?'Do these 3 things today':day;
+  all('.task').forEach(t=>{const on=!!(data[k]&&data[k][t.dataset.k]);t.classList.toggle('done',on);const b=t.querySelector('.tick');b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'Done':'Tap when done'});
+  all('.bloom').forEach(b=>b.classList.toggle('done',!!(data[k]&&data[k][b.dataset.b])));
+  $('prog').textContent=c===3?(now?'All done today. Well done, Jyotiba!':'All 3 done'):c+' of 3 done'+(now?' today':'');$('prog').classList.toggle('all',c===3);
 }
 function renderStats(){
-  let s=0,d=new Date(today);if(count(iso(d))<KEYS.length)d.setDate(d.getDate()-1);
-  while(count(iso(d))===KEYS.length){s++;d.setDate(d.getDate()-1)}
-  document.getElementById('streak').textContent=s;
+  let s=0,d=new Date(today);if(count(iso(d))<3)d.setDate(d.getDate()-1);
+  while(count(iso(d))===3){s++;d.setDate(d.getDate()-1)}
+  $('streak').textContent=s;
   const y=view.getFullYear(),m=view.getMonth();let last=new Date(y,m+1,0);if(last>today)last=today;
-  let tot=0,done=0;for(let dd=1;dd<=last.getDate()&&new Date(y,m,dd)<=today;dd++){tot+=KEYS.length;done+=count(iso(new Date(y,m,dd)))}
-  document.getElementById('monthPct').textContent=(tot?Math.round(done/tot*100):0)+'%';
+  let tot=0,done=0;for(let i=1;i<=last.getDate();i++){tot+=3;done+=count(iso(new Date(y,m,i)))}
+  $('monthPct').textContent=(tot?Math.round(done/tot*100):0)+'%';
 }
 function render(){renderCal();renderList();renderStats()}
+// the phone may keep the page open overnight: move on to the new day
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;const t=midnight();if(+t!==+today){today=t;sel=new Date(t);view=new Date(t.getFullYear(),t.getMonth(),1);render()}greet()});
 
-document.querySelectorAll('.task').forEach(t=>t.onclick=()=>{
-  const k=iso(sel);data[k]=data[k]||{};data[k][t.dataset.k]=!data[k][t.dataset.k];save();render();push(k);
-});
-document.getElementById('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
-document.getElementById('next').onclick=()=>{const n=new Date(view.getFullYear(),view.getMonth()+1,1);if(n<=today){view=n;render()}};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+b.dataset.t));
-  document.getElementById('title').textContent=TITLES[b.dataset.t];window.scrollTo(0,0);
-});
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));
-  document.getElementById('doList').style.display=b.dataset.s==='do'?'':'none';
-  document.getElementById('noList').style.display=b.dataset.s==='no'?'':'none';
-});
-greet();render();
-{const p=document.createElement('p');p.id='sync';p.style.cssText='font-size:13px;opacity:.6;text-align:center;margin:8px 0 0';document.getElementById('alldone').after(p);}
+const COL={today:'#FFC62B',care:'#2FA866',diet:'#FF8A3D',move:'#F06CB0',comp:'#6EA1FF'};
+function go(t){all('nav button').forEach(x=>{const on=x.dataset.go===t;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+  all('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));if(t!=='move')$('vid').pause();
+  document.querySelector('meta[name=theme-color]').content=COL[t];scrollTo(0,0)}
+all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+all('.tick').forEach(b=>b.onclick=()=>{const k=iso(sel),t=b.closest('.task').dataset.k;data[k]=data[k]||{};data[k][t]=!data[k][t];save();render();push(k)});
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+all('.seg button').forEach(b=>b.onclick=()=>{all('.seg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});$('doList').hidden=b.dataset.s!=='do';$('noList').hidden=b.dataset.s!=='no'});
+all('[data-to]').forEach(b=>b.onclick=()=>$(b.dataset.to).scrollIntoView({block:'start'}));
+const vid=$('vid'),say=t=>$('start').lastElementChild.textContent=t;
+let whole=null;
+// some hosts cannot jump inside a video: then fetch the whole file once
+const loadWhole=()=>whole||=(async()=>{say('Loading video…');const b=await (await fetch('exercise.mp4')).blob();const ready=new Promise((ok,no)=>{vid.addEventListener('loadeddata',ok,{once:true});vid.addEventListener('error',no,{once:true})});vid.src=URL.createObjectURL(b);vid.load();await ready;lab()})().catch(()=>{whole=null;say('Try again')});
+const canReach=t=>{for(let i=0;i<vid.seekable.length;i++)if(vid.seekable.end(i)>=t)return true;return false};
+const playAt=async t=>{vid.scrollIntoView({block:'center'});if(vid.error||t&&vid.readyState&&!canReach(t))await loadWhole();if(t!=null)vid.currentTime=t;vid.play().catch(()=>{})};
+$('start').onclick=()=>vid.paused?playAt():vid.pause();
+const lab=()=>($('start').classList.toggle('playing',!vid.paused),say(!vid.paused?'Pause':vid.currentTime>0&&!vid.ended?'Carry on':'Start exercise'));
+['play','pause','ended'].forEach(e=>vid.addEventListener(e,lab));
+all('.mv').forEach(b=>b.onclick=()=>playAt(+b.dataset.at));
+
 let cloud=null,uid=null;
-const st=m=>{const e=document.getElementById('sync');if(e)e.textContent=m};
+const st=m=>{$('sync').textContent=m};
 const push=k=>{if(cloud&&uid)cloud.doc('data/users/'+uid+'/'+k).set(Object.assign({medM:false,medN:false,wound:false},data[k],{at:Date.now()})).then(()=>st('Saved to your account'),()=>st('Saved on this phone only'))};
+greet();render();
 (async()=>{try{
   const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');
   if(!db||!user){st('Saved on this phone');return}
@@ -340,7 +345,7 @@ const push=k=>{if(cloud&&uid)cloud.doc('data/users/'+uid+'/'+k).set(Object.assig
     const have=new Set();
     q.docs.forEach(d=>{const v=d.data();have.add(d.id);data[d.id]={};KEYS.forEach(x=>{if(v[x])data[d.id][x]=true})});
     if(!q.metadata||!q.metadata.fromCache)Object.keys(data).forEach(k=>{if(!have.has(k)&&count(k))push(k)});
-    save();render();st('Synced to your account');
+    save();render();st('Saved to your account');
   },()=>st('Saved on this phone only'));
 }catch(e){st('Saved on this phone only')}})();
 </script>
