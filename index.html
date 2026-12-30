@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="hi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2E4A">
-<meta name="apple-mobile-web-app-title" content="My Care">
-<title>Jyotiba's Diabetes Care</title>
+<meta name="apple-mobile-web-app-title" content="मेरी देखभाल">
+<title>ज्योतिबा की शुगर देखभाल</title>
 <meta name="claude:search" content="A large-print daily care app for an older person with diabetes, shown with real photographs of real people. Tick off three daily jobs in plain words: morning medicine, night medicine and wound care. Other tabs show photo dos and don'ts for a diabetic foot ulcer, photos of Indian food to eat or avoid, and a seated chair exercise video. Ocean blue, foam white and sand colours. Habit tracker, calendar and patient care plan.">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
@@ -142,65 +142,67 @@ nav button{color:#CFE0EA}nav .on{color:#fff}nav .on svg{background:var(--mg);col
 /* foam-white cards, soft edges */
 .sec,.progress,.list{background-color:#fbfcfcf5}.sec,.list{border-radius:26px}.card,.stats div,.stats div+div{border-radius:20px}.tick,summary,.start{border-radius:99px}
 nav{border-top:0;background:#0B2E4A}
+/* Hindi letters need more height and no squeezing */
+h1,h2,h3,button,summary,.hd{letter-spacing:0;line-height:1.4}h1,.hero.open h1{font-size:34px}h2{font-size:26px}nav button{font-size:17px;line-height:1.2}.steps li,.foods,.tiles p,.alarm .r{line-height:1.42}.rowp{font-size:16px;line-height:1.3}.dish b,.dow{line-height:1.35}
 </style></head>
 <body>
 <div id="bg" aria-hidden="true"></div>
 
 <section class="tab on" id="t-today">
-  <div class="hero open"><div><div class="t"><h1 id="greet">Good morning, Jyotiba</h1><p id="date"></p></div></div></div>
+  <div class="hero open"><div><div class="t"><h1 id="greet">सुप्रभात, ज्योतिबा जी</h1><p id="date"></p></div></div></div>
   <div class="in">
-    <div class="progress hd" id="prog" role="status"><span class="blooms" id="blooms"></span><span id="progT">0 of 3 done</span></div>
-    <div class="sec"><h2 id="listTitle">Your 3 jobs today</h2><div id="tasks"></div><p id="sync"></p></div>
+    <div class="progress hd" id="prog" role="status"><span class="blooms" id="blooms"></span><span id="progT">3 में से 0 काम हुए</span></div>
+    <div class="sec"><h2 id="listTitle">आज के आपके 3 काम</h2><div id="tasks"></div><p id="sync"></p></div>
     <div class="sec bare">
-      <div class="card cal"><div class="ch"><button class="nb" id="prev" aria-label="Month before">‹</button><h2 id="month">Month</h2><button class="nb" id="next" aria-label="Next month">›</button></div>
+      <div class="card cal"><div class="ch"><button class="nb" id="prev" aria-label="पिछला महीना">‹</button><h2 id="month">महीना</h2><button class="nb" id="next" aria-label="अगला महीना">›</button></div>
       <div class="grid" id="grid"></div>
-      <div class="leg"><span><i style="background:var(--em)"></i>All done</span><span><i style="background:var(--mg)"></i>Some done</span><span><i style="border:3px solid var(--ink)"></i>Today</span></div></div>
-      <button class="go card" data-go="move"><span><i class="play"></i>Exercise in your chair</span></button>
-      <div class="stats"><div><b id="streak">0</b>days in a row</div><div><b id="monthPct">0%</b>done this month</div></div>
+      <div class="leg"><span><i style="background:var(--em)"></i>सब हो गया</span><span><i style="background:var(--mg)"></i>कुछ हुआ</span><span><i style="border:3px solid var(--ink)"></i>आज</span></div></div>
+      <button class="go card" data-go="move"><span><i class="play"></i>कुर्सी पर व्यायाम</span></button>
+      <div class="stats"><div><b id="streak">0</b>दिन लगातार</div><div><b id="monthPct">0%</b>इस महीने पूरा</div></div>
     </div>
   </div>
-  <div class="alarm"><div class="in"><h2>Go to the hospital now if you have</h2><div id="alarm2"></div></div></div>
+  <div class="alarm"><div class="in"><h2>ये हो तो तुरंत अस्पताल जाएँ</h2><div id="alarm2"></div></div></div>
 </section>
 
 <section class="tab" id="t-care">
-  <div class="hero open"><div><div class="t"><h1>Foot care</h1><p>Help your foot ulcer heal</p></div></div></div>
+  <div class="hero open"><div><div class="t"><h1>पैर की देखभाल</h1><p>पैर का घाव भरने में मदद करें</p></div></div></div>
   <div class="in sec">
-    <p class="lead"><b>A foot ulcer is an open wound.</b> High sugar makes the foot numb and slow to heal, so it needs care every day.</p>
-    <div class="seg"><button class="on" data-s="do" aria-pressed="true"><i data-i="1"></i>Do</button><button data-s="no" aria-pressed="false"><i data-i="0"></i>Don't</button></div>
+    <p class="lead"><b>फुट अल्सर पैर का खुला घाव है।</b> शुगर ज़्यादा रहने से पैर सुन्न हो जाता है और घाव देर से भरता है, इसलिए रोज़ देखभाल ज़रूरी है।</p>
+    <div class="seg"><button class="on" data-s="do" aria-pressed="true"><i data-i="1"></i>करें</button><button data-s="no" aria-pressed="false"><i data-i="0"></i>न करें</button></div>
     <div class="tiles" id="doList"></div><div class="tiles" id="noList" hidden></div>
   </div>
-  <div class="alarm"><div class="in"><h2>Go to the hospital today if you have</h2><div id="alarm"></div></div></div>
+  <div class="alarm"><div class="in"><h2>ये हो तो आज ही अस्पताल जाएँ</h2><div id="alarm"></div></div></div>
 </section>
 
 <section class="tab" id="t-diet">
-  <div class="hero open"><div><div class="t"><h1>Eat well, heal well</h1><p>Real food, right amounts</p></div></div></div>
-  <div class="in sec"><h2>Fill your plate like this</h2>
-    <div class="dw"><div class="dish" role="img" aria-label="A plate: half vegetables, a quarter roti, a quarter dal"><div><img src="food/sabzi.webp" alt=""><b>Half<br>sabzi</b></div><div><img src="food/jowar.webp" alt=""><b>Quarter<br>roti</b></div><div><img src="food/dal.webp" alt=""><b>Quarter<br>dal</b></div></div></div>
-    <div class="key"><p><b>Half: vegetables</b>Sabzi, palya, salad, methi, cabbage, beans, bhindi</p><p><b>A quarter: grains</b>Jowar or bajra roti, ragi, a little rice</p><p><b>A quarter: protein</b>Dal, chana, curd, paneer, egg, fish</p></div>
+  <div class="hero open"><div><div class="t"><h1>सही खाएँ, जल्दी ठीक हों</h1><p>घर का खाना, सही मात्रा</p></div></div></div>
+  <div class="in sec"><h2>अपनी थाली ऐसे भरें</h2>
+    <div class="dw"><div class="dish" role="img" aria-label="थाली: आधी सब्ज़ी, चौथाई रोटी, चौथाई दाल"><div><img src="food/sabzi.webp" alt=""><b>आधी<br>सब्ज़ी</b></div><div><img src="food/jowar.webp" alt=""><b>चौथाई<br>रोटी</b></div><div><img src="food/dal.webp" alt=""><b>चौथाई<br>दाल</b></div></div></div>
+    <div class="key"><p><b>आधी थाली: सब्ज़ियाँ</b>सब्ज़ी, पल्या, सलाद, मेथी, पत्तागोभी, फलियाँ, भिंडी</p><p><b>चौथाई थाली: अनाज</b>ज्वार या बाजरे की रोटी, रागी, थोड़ा चावल</p><p><b>चौथाई थाली: प्रोटीन</b>दाल, चना, दही, पनीर, अंडा, मछली</p></div>
   </div>
-  <div class="eat"><div class="in"><h2>Don't starve. Food heals your wound.</h2>
-    <div class="rowp"><div><img src="food/poha.webp" alt="">Breakfast</div><div class="s"><img src="food/guava.webp" alt="">Snack</div><div><img src="food/dal.webp" alt="">Lunch</div><div class="s"><img src="food/sprouts.webp" alt="">Snack</div><div><img src="food/jowar.webp" alt="">Dinner</div></div>
-    <p>Eat <b>3 meals and 2 small snacks</b> every day. Add dal or an egg to every meal. You eat about 1,000 kcal a day, but you need about 2,400.</p></div></div>
-  <div class="in"><div class="sec"><h2>Your meals for the day</h2><div id="meals"></div></div><div id="lists"></div>
-    <details class="src"><summary>Sources and photo credits</summary>
-      <p>Medical content: Archith Boloor, Exam Preparatory Manual for Undergraduates: General Medicine (complications of diabetes). Malaysian CPG Management of Type 2 Diabetes Mellitus, 6th ed., 2020. This app is for education and does not replace the doctor's advice.</p>
-      <p>The people in the photos are not patients of this app. Photos, cropped (some brightened):</p><p id="credits"></p></details>
+  <div class="eat"><div class="in"><h2>भूखे न रहें। खाने से घाव भरता है।</h2>
+    <div class="rowp"><div><img src="food/poha.webp" alt="">नाश्ता</div><div class="s"><img src="food/guava.webp" alt="">हल्का</div><div><img src="food/dal.webp" alt="">दोपहर</div><div class="s"><img src="food/sprouts.webp" alt="">हल्का</div><div><img src="food/jowar.webp" alt="">रात</div></div>
+    <p>रोज़ <b>3 बार खाना और 2 बार हल्का नाश्ता</b> लें। हर खाने में दाल या अंडा जोड़ें। आप दिन में लगभग 1,000 किलो कैलोरी खाते हैं, पर आपको लगभग 2,400 चाहिए।</p></div></div>
+  <div class="in"><div class="sec"><h2>आपका दिन भर का खाना</h2><div id="meals"></div></div><div id="lists"></div>
+    <details class="src"><summary>जानकारी और फ़ोटो के स्रोत</summary>
+      <p>चिकित्सा जानकारी: Archith Boloor, Exam Preparatory Manual for Undergraduates: General Medicine (complications of diabetes). Malaysian CPG Management of Type 2 Diabetes Mellitus, 6th ed., 2020. यह ऐप सिर्फ़ जानकारी के लिए है। यह डॉक्टर की सलाह की जगह नहीं लेता।</p>
+      <p>तस्वीरों में दिख रहे लोग इस ऐप के मरीज़ नहीं हैं। तस्वीरें काटी गई हैं (कुछ का उजाला बढ़ाया गया है):</p><p id="credits"></p></details>
   </div>
 </section>
 
 <section class="tab" id="t-move">
-  <div class="hero open"><div><div class="t"><h1>Chair exercise</h1><p>6 minutes, sitting down</p></div></div></div>
+  <div class="hero open"><div><div class="t"><h1>कुर्सी पर व्यायाम</h1><p>6 मिनट, बैठकर</p></div></div></div>
   <div class="in">
-    <div class="sec"><div class="vid"><video id="vid" src="exercise.mp4" poster="moves/poster.webp" controls playsinline preload="metadata" aria-label="Six minute chair exercise video"></video></div>
-      <button class="start" id="start"><i class="play"></i><span>Start exercise</span></button>
-      <p style="margin-top:16px;font-weight:600">Stay in your chair. Copy the lady in black, who is sitting down.</p></div>
-    <div class="sec"><h2>Before you start</h2><div class="tiles" id="before"></div></div>
-    <div class="sec"><h2>Tap a picture to see that move</h2><div class="tiles" id="moves"></div></div>
+    <div class="sec"><div class="vid"><video id="vid" src="exercise.mp4" poster="moves/poster.webp" controls playsinline preload="metadata" aria-label="कुर्सी पर व्यायाम का 6 मिनट का वीडियो"></video></div>
+      <button class="start" id="start"><i class="play"></i><span>व्यायाम शुरू करें</span></button>
+      <p style="margin-top:16px;font-weight:600">कुर्सी पर बैठे रहें। काले कपड़ों वाली महिला, जो बैठी हैं, उन्हें देखकर करें।</p></div>
+    <div class="sec"><h2>शुरू करने से पहले</h2><div class="tiles" id="before"></div></div>
+    <div class="sec"><h2>व्यायाम देखने के लिए तस्वीर दबाएँ</h2><div class="tiles" id="moves"></div></div>
   </div>
-  <div class="alarm"><div class="in"><h2>Stop and rest if you feel</h2><div id="stop"></div></div></div>
+  <div class="alarm"><div class="in"><h2>ये महसूस हो तो रुकें और आराम करें</h2><div id="stop"></div></div></div>
 </section>
 
-<nav aria-label="Main"><div id="nav"></div></nav>
+<nav aria-label="मुख्य मेन्यू"><div id="nav"></div></nav>
 
 <script>
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -210,44 +212,44 @@ const pic=(n,ok)=>`<div class="pic"><img src="people/${n}.webp" alt="" loading="
 const warnMark='<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="22" fill="#D9B27A"/><path d="M0-11V3M0 11v.1" stroke="#10273A" stroke-width="6.500" stroke-linecap="round"/></svg>';
 
 const TASKS=[
- {k:'medM',t:'Morning medicine',w:'After breakfast',p:'Exactly as the doctor told you. Never skip, even if you feel fine.'},
- {k:'medN',t:'Night medicine',w:'After dinner',p:'Also your heart medicines, if the doctor gave them.'},
- {k:'wound',t:'Wound care',w:'Once a day',p:'Clean and dress the operated foot, then check both feet.'}];
-const STEPS=[['Wash your hands with soap','s1'],['Take off the old dressing gently','s2'],['Clean the wound with saline, or what the nurse gave','s3'],['Pat dry. Put on a new, clean dressing','s4'],['Check both feet with a mirror: cuts, blisters, redness','mirror'],['Pus, bad smell, spreading redness or fever? Go to the clinic today','s6']];
-const DO=[['Check both feet every day','Use a mirror, or ask your wife. Look for cuts, blisters, redness, swelling.','mirror'],['Wash hands before touching the wound','With soap, every time.','s1'],['Change the dressing','Clean and dry, the way the nurse showed you.','s4'],['Keep weight off the foot','Use your walking aid until the doctor says it is healed.','walker'],['Wash and dry your feet','Lukewarm water. Dry between the toes. Keep the dressing dry.','rinse'],['Cream on dry skin','Not on the wound. Not between the toes.','cream'],['Wear soft, closed shoes','Even inside the house. Look inside the shoe first.','shoes'],['Clean socks every day','Soft and loose, no tight band.','socks'],['Cut nails straight','Ask your wife or the nurse to do it.','nails'],['Keep your sugar under control','High sugar stops the wound healing.','sugar'],['Go to every foot check','Let the doctor or nurse look at the wound.','clinic']];
-const NO=[['Never walk barefoot','Not outside, not at home, not even to the toilet.','barefoot'],['Don\'t ignore a new wound','Even a small cut needs care today.','ignore'],['Don\'t let the dressing get wet','Or dirty. Change it if it does.','wet'],['No turmeric, oil or powder on the wound','Use only what the doctor or nurse gave.','remedy'],['Don\'t soak your feet','Soaking makes the skin soft and easy to break.','soak'],['No hot water bottle or heater on feet','Numb feet cannot feel burns. Test bath water with your elbow.','hot'],['Don\'t cut corns yourself','Show them to the doctor or nurse.','cut'],['Don\'t pop blisters','They can get infected.','blister'],['No tight shoes or toe-strap chappals','They rub and make new wounds.','chappal'],['Don\'t smoke','Less blood reaches the foot, so it heals slowly.','smokeFoot']];
-const ALARM=[['Pus, bad smell or spreading redness','pus'],['Black, blue or cold skin on the foot','black'],['Bleeding that does not stop, or new pain and swelling','bleed'],['Fever or chills','fever']];
-const ALARM2=[['Chest pain, sweating or short of breath','chest'],['<b>Shaky, sweaty or confused?</b> This can be low sugar. Take sugar or juice first, then go.','low',1]];
-const STOP=[['Chest pain','chest'],['Dizzy or short of breath','low'],['Pain or bleeding in the foot','oFoot']];
-const BEFORE=[['Ask the doctor first','Your heart and your foot must be ready.','clinic2'],['A strong chair','No wheels. Against the wall.','chair'],['Shoes on','Never barefoot.','shoes2'],['Water close by','Drink a little after.','water']];
-const MOVES=[['warm','Warm up',5],['arms','Arms up',78],['side','Reach sideways',110],['sky','Reach for the sky',136.5],['circle','Make a circle',169],['push','Push forward',195],['stretch','Slow stretch',225]];
-const F={jowar:'Jowar roti',chapati:'Wheat roti',upma:'Upma',poha:'Poha',milk:'Milk, no sugar',egg:'Boiled egg',peanut:'Peanuts',guava:'1 guava',sabzi:'Sabzi, big bowl',bhindi:'Bhindi',dal:'Dal',salad:'Salad',chaas:'Buttermilk',chai:'Tea, no sugar',sprouts:'Sprouts chaat',curd:'Curd',fish:'Fish curry'};
-const MEALS=[['Breakfast','8 am',[['Pick one, with vegetables',[['jowar','2 jowar rotis'],'upma','poha']],['And one of these',['milk','egg']]]],
- ['Snack','11 am',[['A handful, or one fruit',[['peanut','Peanuts or roasted chana'],'guava']]]],
- ['Lunch','1 pm',[['Eat all of these',[['jowar','2 jowar rotis'],'sabzi','dal','salad','chaas']]]],
- ['Snack','5 pm',[['Tea, and one of these',['chai','sprouts',['curd','Small bowl of curd']]]]],
- ['Dinner','8 pm',[['Eat 2 hours before you sleep',[['chapati','2 rotis'],'sabzi']],['And one of these',['dal',['egg','Egg curry'],'fish']]]]];
-const LISTS=[['Eat freely',mark(1),'#1C5F80','#DCE9F0',[['@leafy','Leafy greens, methi'],'bhindi',['cabbage','Cabbage'],['cucumber','Cucumber'],['tomato','Tomato'],['gourd','Bitter gourd'],['sprouts','Sprouts'],'chaas',['@water','Water']]],
- ['Eat only a little',warnMark,'#D9B27A','#F3EADB',[['jowar','Jowar, bajra roti'],'chapati',['ragi','Ragi'],['rice','Rice'],['potato','Potato'],['banana','Banana'],['mango','Mango'],['oil','Groundnut oil, 3 to 4 tsp a day']]],
- ['Do not eat',mark(0),'#B0463F','#F6E3DF',[['sugar','Sugar'],['jaggery','Jaggery'],['laddu','Laddu'],['jalebi','Jalebi'],['chai','Tea with sugar'],['cola','Cold drinks'],['juice','Fruit juice'],['bhajji','Bhajji'],['vada','Vada'],['maida','Maida'],['beer','Beer']]]];
+ {k:'medM',t:'सुबह की दवा',w:'नाश्ते के बाद',p:'जैसा डॉक्टर ने बताया, वैसे ही लें। ठीक लगे तब भी दवा न छोड़ें।'},
+ {k:'medN',t:'रात की दवा',w:'रात के खाने के बाद',p:'डॉक्टर ने दिल की दवा दी हो तो वह भी लें।'},
+ {k:'wound',t:'घाव की देखभाल',w:'दिन में एक बार',p:'ऑपरेशन वाले पैर को साफ़ करके पट्टी करें, फिर दोनों पैर देखें।'}];
+const STEPS=[['साबुन से हाथ धोएँ','s1'],['पुरानी पट्टी धीरे से उतारें','s2'],['घाव को सलाइन से, या नर्स ने जो दिया हो उससे साफ़ करें','s3'],['थपथपाकर सुखाएँ। नई, साफ़ पट्टी करें','s4'],['शीशे से दोनों पैर देखें: कटना, छाले, लाली','mirror'],['मवाद, बदबू, फैलती लाली या बुखार? आज ही अस्पताल जाएँ','s6']];
+const DO=[['रोज़ दोनों पैर देखें','शीशे से देखें, या पत्नी से कहें। कटना, छाले, लाली, सूजन देखें।','mirror'],['घाव छूने से पहले हाथ धोएँ','हर बार साबुन से।','s1'],['पट्टी बदलें','साफ़ और सूखी, जैसे नर्स ने सिखाया।','s4'],['पैर पर वज़न न डालें','जब तक डॉक्टर न कहें कि घाव भर गया, चलने का सहारा लें।','walker'],['पैर धोएँ और सुखाएँ','गुनगुने पानी से। उँगलियों के बीच भी सुखाएँ। पट्टी सूखी रखें।','rinse'],['सूखी त्वचा पर क्रीम लगाएँ','घाव पर नहीं। उँगलियों के बीच नहीं।','cream'],['नरम, बंद जूते पहनें','घर के अंदर भी। पहले जूते के अंदर देख लें।','shoes'],['रोज़ साफ़ मोज़े पहनें','नरम और ढीले, कसा हुआ इलास्टिक न हो।','socks'],['नाखून सीधे काटें','पत्नी या नर्स से कटवाएँ।','nails'],['शुगर काबू में रखें','ज़्यादा शुगर से घाव नहीं भरता।','sugar'],['पैर की हर जाँच पर जाएँ','डॉक्टर या नर्स को घाव दिखाएँ।','clinic']];
+const NO=[['कभी नंगे पैर न चलें','न बाहर, न घर में, शौचालय तक भी नहीं।','barefoot'],['नए घाव को अनदेखा न करें','छोटा सा कट भी आज ही दिखाएँ।','ignore'],['पट्टी गीली न होने दें','गंदी भी नहीं। हो जाए तो बदल दें।','wet'],['घाव पर हल्दी, तेल या पाउडर न लगाएँ','सिर्फ़ वही लगाएँ जो डॉक्टर या नर्स ने दिया।','remedy'],['पैर पानी में भिगोकर न रखें','इससे त्वचा नरम होकर फट सकती है।','soak'],['पैरों पर गरम पानी की थैली या हीटर नहीं','सुन्न पैर को जलना पता नहीं चलता। नहाने का पानी कोहनी से जाँचें।','hot'],['गोखरू खुद न काटें','डॉक्टर या नर्स को दिखाएँ।','cut'],['छाले न फोड़ें','उनमें संक्रमण हो सकता है।','blister'],['तंग जूते या अँगूठे वाली चप्पल नहीं','ये रगड़कर नए घाव बनाते हैं।','chappal'],['बीड़ी-सिगरेट न पिएँ','पैर में ख़ून कम पहुँचता है, घाव देर से भरता है।','smokeFoot']];
+const ALARM=[['मवाद, बदबू या फैलती लाली','pus'],['पैर की त्वचा काली, नीली या ठंडी','black'],['ख़ून जो रुके नहीं, या नया दर्द और सूजन','bleed'],['बुखार या कँपकँपी','fever']];
+const ALARM2=[['सीने में दर्द, पसीना या साँस फूलना','chest'],['<b>काँपना, पसीना या घबराहट-उलझन?</b> शुगर कम हो सकती है। पहले चीनी या जूस लें, फिर अस्पताल जाएँ।','low',1]];
+const STOP=[['सीने में दर्द','chest'],['चक्कर या साँस फूलना','low'],['पैर में दर्द या ख़ून','oFoot']];
+const BEFORE=[['पहले डॉक्टर से पूछें','आपका दिल और पैर तैयार होने चाहिए।','clinic2'],['मज़बूत कुर्सी','पहिए न हों। दीवार से सटी हो।','chair'],['जूते पहनें','नंगे पैर कभी नहीं।','shoes2'],['पानी पास रखें','बाद में थोड़ा पिएँ।','water']];
+const MOVES=[['warm','शरीर गरम करें',5],['arms','हाथ ऊपर',78],['side','बगल में हाथ बढ़ाएँ',110],['sky','आसमान की ओर हाथ',136.5],['circle','गोल घुमाएँ',169],['push','आगे धकेलें',195],['stretch','धीरे खिंचाव',225]];
+const F={jowar:'ज्वार रोटी',chapati:'गेहूँ की रोटी',upma:'उपमा',poha:'पोहा',milk:'दूध, बिना चीनी',egg:'उबला अंडा',peanut:'मूँगफली',guava:'1 अमरूद',sabzi:'सब्ज़ी, बड़ी कटोरी',bhindi:'भिंडी',dal:'दाल',salad:'सलाद',chaas:'छाछ',chai:'चाय, बिना चीनी',sprouts:'अंकुरित चाट',curd:'दही',fish:'मछली करी'};
+const MEALS=[['नाश्ता','सुबह 8 बजे',[['कोई एक, सब्ज़ी के साथ',[['jowar','2 ज्वार रोटी'],'upma','poha']],['और इनमें से एक',['milk','egg']]]],
+ ['हल्का नाश्ता','सुबह 11 बजे',[['एक मुट्ठी, या एक फल',[['peanut','मूँगफली या भुना चना'],'guava']]]],
+ ['दोपहर का खाना','1 बजे',[['ये सब खाएँ',[['jowar','2 ज्वार रोटी'],'sabzi','dal','salad','chaas']]]],
+ ['हल्का नाश्ता','शाम 5 बजे',[['चाय, और इनमें से एक',['chai','sprouts',['curd','दही, छोटी कटोरी']]]]],
+ ['रात का खाना','रात 8 बजे',[['सोने से 2 घंटे पहले खाएँ',[['chapati','2 रोटी'],'sabzi']],['और इनमें से एक',['dal',['egg','अंडा करी'],'fish']]]]];
+const LISTS=[['भरपूर खाएँ',mark(1),'#1C5F80','#DCE9F0',[['@leafy','हरी पत्तेदार सब्ज़ी, मेथी'],'bhindi',['cabbage','पत्तागोभी'],['cucumber','खीरा'],['tomato','टमाटर'],['gourd','करेला'],['sprouts','अंकुरित दाल'],'chaas',['@water','पानी']]],
+ ['थोड़ा ही खाएँ',warnMark,'#D9B27A','#F3EADB',[['jowar','ज्वार, बाजरा रोटी'],'chapati',['ragi','रागी'],['rice','चावल'],['potato','आलू'],['banana','केला'],['mango','आम'],['oil','मूँगफली तेल, दिन में 3-4 छोटे चम्मच']]],
+ ['न खाएँ',mark(0),'#B0463F','#F6E3DF',[['sugar','चीनी'],['jaggery','गुड़'],['laddu','लड्डू'],['jalebi','जलेबी'],['chai','चीनी वाली चाय'],['cola','ठंडे पेय'],['juice','फलों का जूस'],['bhajji','भजिया'],['vada','वड़ा'],['maida','मैदा'],['beer','बीयर']]]];
 const CREDITS=/*CREDITS*/{"dressing": ["@darekczapski", "Unsplash Licence", "https://unsplash.com/photos/5TFzrNgl9bA"], "foot check": ["@pmpietsch", "Unsplash Licence", "https://unsplash.com/photos/UrFkjQkLs6I"], "foot clinic": ["@aniiiiiiitam", "Unsplash Licence", "https://unsplash.com/photos/op8x83YCXPc"], "doctor": ["@silverkblack", "Unsplash Licence", "https://unsplash.com/photos/NDOYHZ_98Rw"], "dizzy": ["@silverkblack", "Unsplash Licence", "https://unsplash.com/photos/Jp0OJlXqVfE"], "hand washing": ["@meljeanty", "Unsplash Licence", "https://unsplash.com/photos/Ks4RTBgQ_64"], "walker": ["@christianw", "Unsplash Licence", "https://unsplash.com/photos/G7CV5R9av_Q"], "washing feet": ["@thaysnphotography", "Unsplash Licence", "https://unsplash.com/photos/Jn0ykL0HLIE"], "cream": ["@ozzzyphotos", "Unsplash Licence", "https://unsplash.com/photos/nhEIkQVj0iI"], "shoes": ["@madmops1", "Unsplash Licence", "https://unsplash.com/photos/sbdUoXgUAJ4"], "socks": ["@thehappytoe", "Unsplash Licence", "https://unsplash.com/photos/iDyoC1ERd3c"], "nails": ["@brett_jordan", "Unsplash Licence", "https://unsplash.com/photos/7Mo838geKCQ"], "sugar meter": ["@sweetlifediabetes", "Unsplash Licence", "https://unsplash.com/photos/bPRZiasA8SM"], "barefoot": ["@mparzuchowski", "Unsplash Licence", "https://unsplash.com/photos/zoJgYWHOYaw"], "wet": ["@citydweller", "Unsplash Licence", "https://unsplash.com/photos/N8buV78yNBo"], "remedy": ["@ikshanaproductions", "Unsplash Licence", "https://unsplash.com/photos/FNGJ69dNpck"], "soak": ["@8732studio", "Unsplash Licence", "https://unsplash.com/photos/KH4AAPjb-tI"], "hot": ["@yuliia_pak", "Unsplash Licence", "https://unsplash.com/photos/4XlKcKpmjwU"], "cut": ["@inteligencia_eco", "Unsplash Licence", "https://unsplash.com/photos/quxbQxvGiPA"], "chappal": ["@sumy_sun", "Unsplash Licence", "https://unsplash.com/photos/kC2fmy5p_ck"], "cigarette": ["@iriser", "Unsplash Licence", "https://unsplash.com/photos/Pdty4SxW-2E"], "bleed": ["@alanaprilio", "Unsplash Licence", "https://unsplash.com/photos/BCtPM93R0tU"], "fever": ["@julianhochgesang", "Unsplash Licence", "https://unsplash.com/photos/AUOVdzxS-PY"], "chest": ["@sasun1990", "Unsplash Licence", "https://unsplash.com/photos/5pxhSAIxVNU"], "foot pain": ["@janromero", "Unsplash Licence", "https://unsplash.com/photos/DL4DDQb8yjc"], "chair": ["@subspace_stills", "Unsplash Licence", "https://unsplash.com/photos/JSUUbTs_UZ0"], "walking shoes": ["@jontyson", "Unsplash Licence", "https://unsplash.com/photos/udDSYC4SZZA"], "water": ["@enginakyurt", "Unsplash Licence", "https://unsplash.com/photos/PCpoG06fcUI"], "greens": ["@fruitorvegetable", "Unsplash Licence", "https://unsplash.com/photos/4jpNPu7IW8k"], "water glass": ["@zono_0", "Unsplash Licence", "https://unsplash.com/photos/4f9JXwc-wHM"], "cracked toe": ["Nadya Peek", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Blister_on_toe.jpg"], "blister": ["SusanLesch", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Foot_blister.jpg"], "black toe": ["see file page", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Dry_gangrene_4th_toe.jpg"], "red foot": ["cbinrva", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cellulitis_of_foot_01.jpg"], "poha": ["SIDDHESH", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=40689426"], "egg": ["Rameshng", "CC BY-SA 2.0", "https://www.flickr.com/photos/39107352@N08/5931056506"], "peanut": ["Chandapiwa Malema", "CC0", "https://commons.wikimedia.org/wiki/File:Roasted_peanuts_in_a_bowl.jpg"], "sabzi": ["sfllaw", "CC BY-SA 2.0", "https://www.flickr.com/photos/50642338@N00/245248681"], "bhindi": ["rovingI", "CC BY 2.0", "https://www.flickr.com/photos/70522326@N00/1278119649"], "dal": ["AugustineKajur", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/Special:Redirect/page/102245001"], "sprouts": ["Abhijit Patil", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"], "cucumber": ["grongar", "CC BY 2.0", "https://www.flickr.com/photos/70757891@N00/6019669203"], "gourd": ["Salil Kumar Mukherjee", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=106528629"], "jowar": ["Hemal0105", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bhakri_1.jpg"], "chapati": ["KittyKaht from Hong Kong, Hong Kong", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"], "upma": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"], "milk": ["NIAID", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"], "guava": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"], "salad": ["Charles Haynes", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Kachumbari.jpg"], "chaas": ["Ukko-wc", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg"], "chai": ["Dadhichbittu007", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"], "curd": ["Goumisao", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Curd_in_a_traditional_Manipuri_earthen_pot.JPG"], "fish": ["Ferdous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ilish_fish_curry_in_Bangladesh_.jpg"], "cabbage": ["fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm", "GFDL 1.2", "https://commons.wikimedia.org/wiki/File:Cabbage_and_cross_section_on_white.jpg"], "tomato": ["Softeis", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"], "rice": ["Ocdp", "CC0", "https://commons.wikimedia.org/wiki/File:Meshi_001.jpg"], "ragi": ["Vsigamany", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RAGI_MUDDE.JPG"], "potato": ["Scott Bauer, USDA ARS", "Public domain", "https://commons.wikimedia.org/wiki/File:Patates.jpg"], "banana": ["TimothyPilgrim", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg"], "mango": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"], "oil": ["emilee rader from Lansing, MI, USA", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:4_gallons_of_peanut_oil.jpg"], "sugar": ["Romain Behar", "Public domain", "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"], "jaggery": ["Sanjay ach", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg"], "laddu": ["Nandhinikandhasamy", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG"], "jalebi": ["Gpkp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg"], "cola": ["Cocktailmarler", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg"], "juice": ["rawpixel.com", "CC0", "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"], "bhajji": ["Babu iyer", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg"], "vada": ["Mdsmds0", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG"], "maida": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Maida_flour.jpg"], "beer": ["KOREA.NET - Official page of the Republic of Korea", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Jeju_beer_09_(cropped).jpg"]};
 
 const tile=ok=>x=>`<div>${pic(x[2],ok)}<h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div>`;
 const alarm=x=>`<div class="r ${x[2]?'low':''}">${pic(x[1])}<p>${x[0]}</p></div>`;
 const food=x=>{const [k,n]=Array.isArray(x)?x:[x,F[x]];return `<div class="f">${`<img class="ph" src="${k[0]==='@'?'people/f-'+k.slice(1):'food/'+k}.webp" alt="" loading="lazy">`}${n}</div>`};
 all('[data-i]').forEach(e=>e.outerHTML=mark(+e.dataset.i));
-$('tasks').innerHTML=TASKS.map(t=>`<article class="task card" data-k="${t.k}"><header class="band"><p class="when">${t.w}</p><h3>${t.t}</h3></header><div class="b"><p>${t.p}</p>${t.k==='wound'?`<details><summary>Show me how, step by step</summary><ol class="steps">${STEPS.map((s,i)=>`<li><div><i>${i+1}</i>${s[0]}</div></li>`).join('')}</ol></details>`:''}<button class="tick" aria-pressed="false"><i><svg viewBox="0 0 20 20"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></button></div></article>`).join('');
+$('tasks').innerHTML=TASKS.map(t=>`<article class="task card" data-k="${t.k}"><header class="band"><p class="when">${t.w}</p><h3>${t.t}</h3></header><div class="b"><p>${t.p}</p>${t.k==='wound'?`<details><summary>कैसे करें, एक-एक करके देखें</summary><ol class="steps">${STEPS.map((s,i)=>`<li><div><i>${i+1}</i>${s[0]}</div></li>`).join('')}</ol></details>`:''}<button class="tick" aria-pressed="false"><i><svg viewBox="0 0 20 20"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></button></div></article>`).join('');
 $('blooms').innerHTML=TASKS.map(t=>`<i data-b="${t.k}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`).join('');
 $('doList').innerHTML=DO.map(tile(1)).join('');$('noList').innerHTML=NO.map(tile(0)).join('');
 $('alarm').innerHTML=ALARM.map(alarm).join('');$('alarm2').innerHTML=ALARM2.map(x=>`<div class="r w ${x[2]?'low':''}"><p>${x[0]}</p></div>`).join('');$('stop').innerHTML=STOP.map(alarm).join('');
 $('before').innerHTML=BEFORE.map(tile()).join('');
-$('moves').innerHTML=MOVES.map(m=>`<button class="mv" data-at="${m[2]}"><img src="moves/${m[0]}.webp" alt=""><span>${m[1]}</span><small>Tap to watch</small></button>`).join('');
+$('moves').innerHTML=MOVES.map(m=>`<button class="mv" data-at="${m[2]}"><img src="moves/${m[0]}.webp" alt=""><span>${m[1]}</span><small>देखने के लिए दबाएँ</small></button>`).join('');
 $('meals').innerHTML=MEALS.map(m=>`<div class="meal card"><header class="band"><h3>${m[0]}</h3><p>${m[1]}</p></header>${m[2].map(g=>`<p class="pick">${g[0]}</p><div class="foods">${g[1].map(food).join('')}</div>`).join('')}</div>`).join('');
 $('lists').innerHTML=LISTS.map(l=>`<div class="list" style="--c:${l[2]};--lb:${l[3]}"><h2>${l[1]}${l[0]}</h2><div class="foods">${l[4].map(food).join('')}</div></div>`).join('');
 
 
-Object.entries(CREDITS).forEach(([k,[by,lic,u]],i)=>{const a=document.createElement('a');a.href=u;a.textContent=`${k}: ${by} (${lic})`;$('credits').append(i?'; ':'',a)});
-const ICON={today:['Today','M4 6.500h16v13.500H4zM4 10.500h16M8 4v4M16 4v4M8.500 15l2.500 2.500 4.500-4.500'],care:['Foot','M9 3V10.500C9 12.500 4 13 3.500 16.500C3.300 18.500 4 19.500 6 19.500H15.500C17.500 19.500 18 17.500 17.300 15.500C16.500 13.500 16.500 12 16.500 3M7 16v.01'],diet:['Food','M3.500 11.500h17a8.500 8.500 0 0 1-5 7.500h-7a8.500 8.500 0 0 1-5-7.500ZM9 8q-1.500-1.500 0-3M13 8q-1.500-1.500 0-3'],move:['Exercise','M12 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 5l3 5h8l3-5M9 10v5h6v-5M9 15l-1.500 6M15 15l1.500 6']};
+Object.entries(CREDITS).forEach(([k,[by,lic,u]],i)=>{const a=document.createElement('a');a.href=u;a.textContent=`फ़ोटो ${i+1}: ${by} (${lic})`;$('credits').append(i?'; ':'',a)});
+const ICON={today:['आज','M4 6.500h16v13.500H4zM4 10.500h16M8 4v4M16 4v4M8.500 15l2.500 2.500 4.500-4.500'],care:['पैर','M9 3V10.500C9 12.500 4 13 3.500 16.500C3.300 18.500 4 19.500 6 19.500H15.500C17.500 19.500 18 17.500 17.300 15.500C16.500 13.500 16.500 12 16.500 3M7 16v.01'],diet:['खाना','M3.500 11.500h17a8.500 8.500 0 0 1-5 7.500h-7a8.500 8.500 0 0 1-5-7.500ZM9 8q-1.500-1.500 0-3M13 8q-1.500-1.500 0-3'],move:['व्यायाम','M12 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 5l3 5h8l3-5M9 10v5h6v-5M9 15l-1.500 6M15 15l1.500 6']};
 $('nav').innerHTML=Object.entries(ICON).map(([k,v])=>`<button data-go="${k}"${k==='today'?' class="on" aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${v[1]}"/></svg>${v[0]}</button>`).join('');
 
 const KEYS=['medM','medN','wound'];
@@ -260,27 +262,27 @@ let today=midnight(),sel=new Date(today),view=new Date(today.getFullYear(),today
 const count=k=>KEYS.filter(x=>data[k]&&data[k][x]).length;
 
 function greet(){const h=new Date().getHours();
-  $('greet').textContent=(h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':'Good evening')+', Jyotiba';
-  $('date').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
+  $('greet').textContent=(h>=5&&h<12?'सुप्रभात':h>=12&&h<17?'नमस्ते':'शुभ संध्या')+', ज्योतिबा जी';
+  $('date').textContent=today.toLocaleDateString('hi-IN-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});}
 function renderCal(){
-  const g=$('grid');g.innerHTML='SMTWTFS'.split('').map(d=>`<div class="dow">${d}</div>`).join('');
-  $('month').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  const g=$('grid');g.innerHTML='र,सो,मं,बु,गु,शु,श'.split(',').map(d=>`<div class="dow">${d}</div>`).join('');
+  $('month').textContent=view.toLocaleDateString('hi-IN-u-nu-latn',{month:'long',year:'numeric'});
   $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>today;
   const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
   for(let i=0;i<view.getDay();i++)g.append(document.createElement('div'));
   for(let d=1;d<=days;d++){
     const dt=new Date(view.getFullYear(),view.getMonth(),d),c=count(iso(dt)),b=document.createElement('button');
     b.className='day'+(c===3?' full':c?' part':'')+(+dt===+today?' today':'')+(+dt===+sel?' sel':'');b.textContent=d;
-    b.setAttribute('aria-label',dt.toLocaleDateString('en-GB',{day:'numeric',month:'long'})+', '+c+' of 3 done');
+    b.setAttribute('aria-label',dt.toLocaleDateString('hi-IN-u-nu-latn',{day:'numeric',month:'long'})+', 3 में से '+c+(c===1?' काम हुआ':' काम हुए'));
     if(dt>today)b.disabled=true;else b.onclick=()=>{sel=dt;render();if(+dt!==+today)$('listTitle').scrollIntoView({block:'start'})};
     g.append(b)}
 }
 function renderList(){
-  const k=iso(sel),c=count(k),now=+sel===+today,day=sel.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
-  $('listTitle').textContent=now?'Your 3 jobs today':day;
-  all('.task').forEach(t=>{const on=!!(data[k]&&data[k][t.dataset.k]);t.classList.toggle('done',on);const b=t.querySelector('.tick');b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'Done':'Tap when done'});
+  const k=iso(sel),c=count(k),now=+sel===+today,day=sel.toLocaleDateString('hi-IN-u-nu-latn',{weekday:'long',day:'numeric',month:'short'});
+  $('listTitle').textContent=now?'आज के आपके 3 काम':day;
+  all('.task').forEach(t=>{const on=!!(data[k]&&data[k][t.dataset.k]);t.classList.toggle('done',on);const b=t.querySelector('.tick');b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'हो गया':'हो गया तो दबाएँ'});
   all('.blooms i').forEach(b=>b.classList.toggle('done',!!(data[k]&&data[k][b.dataset.b])));
-  $('progT').textContent=c===3?(now?'All done today. Well done, Jyotiba!':'All 3 done'):c+' of 3 done'+(now?' today':'');$('prog').classList.toggle('all',c===3);
+  $('progT').textContent=c===3?(now?'आज के सब काम पूरे। शाबाश, ज्योतिबा जी!':'तीनों काम पूरे'):'3 में से '+c+(c===1?' काम हुआ':' काम हुए');$('prog').classList.toggle('all',c===3);
 }
 function renderStats(){
   let s=0,d=new Date(today);if(count(iso(d))<3)d.setDate(d.getDate()-1);
@@ -305,28 +307,28 @@ all('.seg button').forEach(b=>b.onclick=()=>{all('.seg button').forEach(x=>{x.cl
 const vid=$('vid'),say=t=>$('start').lastElementChild.textContent=t;
 let whole=null;
 // some hosts cannot jump inside a video: then fetch the whole file once
-const loadWhole=()=>whole||=(async()=>{say('Loading video…');const b=await (await fetch('exercise.mp4')).blob();const ready=new Promise((ok,no)=>{vid.addEventListener('loadeddata',ok,{once:true});vid.addEventListener('error',no,{once:true})});vid.src=URL.createObjectURL(b);vid.load();await ready;lab()})().catch(()=>{whole=null;say('Try again')});
+const loadWhole=()=>whole||=(async()=>{say('वीडियो आ रहा है…');const b=await (await fetch('exercise.mp4')).blob();const ready=new Promise((ok,no)=>{vid.addEventListener('loadeddata',ok,{once:true});vid.addEventListener('error',no,{once:true})});vid.src=URL.createObjectURL(b);vid.load();await ready;lab()})().catch(()=>{whole=null;say('फिर कोशिश करें')});
 const canReach=t=>{for(let i=0;i<vid.seekable.length;i++)if(vid.seekable.end(i)>=t)return true;return false};
 const playAt=async t=>{vid.scrollIntoView({block:'center'});if(vid.error||t&&vid.readyState&&!canReach(t))await loadWhole();if(t!=null)vid.currentTime=t;vid.play().catch(()=>{})};
 $('start').onclick=()=>vid.paused?playAt():vid.pause();
-const lab=()=>($('start').classList.toggle('playing',!vid.paused),say(!vid.paused?'Pause':vid.currentTime>0&&!vid.ended?'Carry on':'Start exercise'));
+const lab=()=>($('start').classList.toggle('playing',!vid.paused),say(!vid.paused?'रोकें':vid.currentTime>0&&!vid.ended?'आगे चलाएँ':'व्यायाम शुरू करें'));
 ['play','pause','ended'].forEach(e=>vid.addEventListener(e,lab));
 all('.mv').forEach(b=>b.onclick=()=>playAt(+b.dataset.at));
 
 let cloud=null,uid=null;
 const st=m=>{$('sync').textContent=m};
-const push=k=>{if(cloud&&uid)cloud.doc('data/users/'+uid+'/'+k).set(Object.assign({medM:false,medN:false,wound:false},data[k],{at:Date.now()})).then(()=>st('Saved to your account'),()=>st('Saved on this phone only'))};
+const push=k=>{if(cloud&&uid)cloud.doc('data/users/'+uid+'/'+k).set(Object.assign({medM:false,medN:false,wound:false},data[k],{at:Date.now()})).then(()=>st('आपके खाते में सेव है'),()=>st('सिर्फ़ इस फ़ोन में सेव है'))};
 greet();render();
 (async()=>{try{
   const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');
-  if(!db||!user){st('Saved on this phone');return}
+  if(!db||!user){st('इस फ़ोन में सेव है');return}
   uid=await user.id();cloud=db;
   cloud.collection('data/users/'+uid).onSnapshot(q=>{
     const have=new Set();
     q.docs.forEach(d=>{const v=d.data();have.add(d.id);data[d.id]={};KEYS.forEach(x=>{if(v[x])data[d.id][x]=true})});
     if(!q.metadata||!q.metadata.fromCache)Object.keys(data).forEach(k=>{if(!have.has(k)&&count(k))push(k)});
-    save();render();st('Saved to your account');
-  },()=>st('Saved on this phone only'));
-}catch(e){st('Saved on this phone only')}})();
+    save();render();st('आपके खाते में सेव है');
+  },()=>st('सिर्फ़ इस फ़ोन में सेव है'));
+}catch(e){st('सिर्फ़ इस फ़ोन में सेव है')}})();
 </script>
 </body></html>
