@@ -2,46 +2,47 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FAD98F">
+<meta name="theme-color" content="#12463A">
 <meta name="apple-mobile-web-app-title" content="My Care">
 <title>Jyotiba's Diabetes Care</title>
-<meta name="claude:search" content="A large-print daily care app for an older person with diabetes, told in warm hand-drawn style illustrations of an Indian grandfather. Tick off three daily jobs in plain words: morning medicine, night medicine and wound care. Other tabs show picture dos and don'ts for a diabetic foot ulcer, photos of Indian food to eat or avoid, and a seated chair exercise video. Emerald, ivory and marigold colours. Habit tracker, calendar and patient care plan.">
+<meta name="claude:search" content="A large-print daily care app for an older person with diabetes, shown with real photographs of real people. Tick off three daily jobs in plain words: morning medicine, night medicine and wound care. Other tabs show photo dos and don'ts for a diabetic foot ulcer, photos of Indian food to eat or avoid, and a seated chair exercise video. Emerald, ivory and marigold colours. Habit tracker, calendar and patient care plan.">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#22302B;--soft:#51605A;--bg:#FBF6EA;--card:#fff;--line:#E6DDC8;--em:#1F6B57;--em-d:#12463A;--em-l:#DDEDE2;--mg:#F2A32C;--mg-l:#FDEBC6;--red:#B5392B;--red-l:#FBE1D8;--sh:0 2px 4px #4b3a1512,0 10px 26px #4b3a1518}
+:root{color-scheme:light;--ink:#22302B;--soft:#51605A;--bg:#F6F4EF;--card:#fff;--line:#DEDAD0;--em:#1F6B57;--em-d:#12463A;--em-l:#DDEDE2;--mg:#F2A32C;--mg-l:#FDEBC6;--red:#B5392B;--red-l:#FBE1D8;--sh:0 2px 4px #4b3a1512,0 10px 26px #4b3a1518}
 *{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{background:var(--bg);color:var(--ink);font:400 20px/1.42 Mukta,'Noto Sans',Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,button,summary,.hd{font-family:Poppins,Mukta,Arial,sans-serif;line-height:1.2;letter-spacing:-.01em}
 h1{font-size:33px;font-weight:700}h2{font-size:27px;font-weight:700;margin-bottom:16px}h3{font-size:20px;font-weight:600}
-img,svg.art{display:block;width:100%}svg.art{height:100%}
+img{display:block;width:100%}
 button{font-size:21px;font-weight:600;color:inherit;border:0;cursor:pointer;background:none}
 button:focus-visible,summary:focus-visible,video:focus-visible{outline:4px solid var(--mg);outline-offset:3px}
 .tab{display:none;padding-bottom:calc(124px + env(safe-area-inset-bottom))}.tab.on{display:block}
 .in{max-width:620px;margin:0 auto;padding-inline:18px}.sec{padding-block:34px 0}
-.pic{aspect-ratio:4/3;border-radius:22px;overflow:hidden}
+.pic{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#DEDAD0}.pic img{width:100%;height:100%;object-fit:cover}.pic svg{position:absolute;right:8px;bottom:8px;width:42px;filter:drop-shadow(0 1px 3px #0006)}
 
-.hero{padding-top:env(safe-area-inset-top);background:var(--hb,#FAD98F)}
-.hero>div{position:relative;max-width:620px;margin:0 auto;aspect-ratio:390/312}
-#t-today .hero>div{aspect-ratio:390/330}
-.hero .art{position:absolute;inset:0}
-.hero .t{position:absolute;inset:22px 18px auto 20px}.hero .t p{font-size:21px;font-weight:600;margin-top:4px;color:#22302bd9}
-.hero.night{color:#fff}.hero.night .t p{color:#fff}
+.hero{background:#12463A}
+.hero>div{position:relative;max-width:620px;margin:0 auto;aspect-ratio:390/312;overflow:hidden}
+#t-today .hero>div{aspect-ratio:390/440}#t-today .hero>div::after{inset:52% 0 0}
+.hero img{position:absolute;inset:0;height:100%;object-fit:cover}
+.hero>div::after{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(#0b2a2300,#0b2a23b0 50%,#0b2a23ee)}
+.hero .t{position:absolute;inset:auto 20px 20px;z-index:1;color:#fff}.hero .t p{font-size:21px;font-weight:600;margin-top:4px}
+#t-today .hero .t{bottom:46px}
 
-.progress{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:24px;padding:14px 18px;margin-top:-30px;position:relative;box-shadow:var(--sh);font-size:21px;font-weight:600}
+.progress{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:14px;padding:14px 18px;margin-top:-30px;position:relative;box-shadow:var(--sh);font-size:21px;font-weight:600}
 .progress>span:last-child{flex:1}
-.blooms{display:flex;gap:5px}.blooms svg{width:40px;height:40px;opacity:.26;filter:grayscale(1)}.blooms .done{opacity:1;filter:none}
+.blooms{display:flex;gap:5px}.blooms i{width:30px;height:30px;border:3px solid #B9C4BD;border-radius:50%;display:grid;place-items:center}.blooms svg{width:18px;visibility:hidden}.blooms .done{background:var(--em);border-color:var(--em)}.all .blooms .done{background:#fff2;border-color:#fff}.blooms .done svg{visibility:visible}
 .progress.all{background:var(--em);color:#fff}
 
-.card{background:var(--card);border-radius:28px;box-shadow:var(--sh);overflow:hidden;margin-bottom:22px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden;margin-bottom:22px}
 .card .b{padding:18px 18px 20px}
 #tasks .card{margin-bottom:16px}
 .when{font-weight:700;color:var(--em);font-size:19px}.task h3{font-size:26px;font-weight:700;margin-block:2px 8px}
-.tick{width:100%;min-height:68px;margin-top:16px;border-radius:20px;background:var(--em);color:#fff;font-size:23px;display:flex;align-items:center;justify-content:center;gap:12px}
+.tick{width:100%;min-height:68px;margin-top:16px;border-radius:12px;background:var(--em);color:#fff;font-size:23px;display:flex;align-items:center;justify-content:center;gap:12px}
 .tick i{width:34px;height:34px;border:3.500px solid #fff;border-radius:50%;display:grid;place-items:center}.tick svg{width:22px;display:none}
 .task.done{background:var(--em-l)}.task.done .tick{background:#fff;color:var(--em-d);box-shadow:inset 0 0 0 3px var(--em)}.task.done .tick i{background:var(--em);border-color:var(--em)}.task.done .tick svg{display:block}
-summary{list-style:none;cursor:pointer;min-height:62px;margin-top:14px;border-radius:20px;background:var(--mg-l);color:#5E3A05;font-weight:600;font-size:21px;display:flex;align-items:center;justify-content:center}
+summary{list-style:none;cursor:pointer;min-height:62px;margin-top:14px;border-radius:12px;background:var(--mg-l);color:#5E3A05;font-weight:600;font-size:21px;display:flex;align-items:center;justify-content:center}
 summary::-webkit-details-marker{display:none}
 .steps{list-style:none;padding:0}.steps li{padding-top:14px;font-size:21px;font-weight:600;line-height:1.3}
 .steps div{display:flex;gap:12px;align-items:flex-start;margin-top:12px}
@@ -62,16 +63,16 @@ summary::-webkit-details-marker{display:none}
 .day.part{background:var(--mg)}.day.full{background:var(--em);color:#fff}
 button.day:disabled{color:#6E766F;cursor:default}.day.today{border-color:var(--ink)}.day.sel:not(.today){border-color:var(--mg)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:18px}.leg i{display:inline-block;width:20px;height:20px;border-radius:50%;margin-right:8px;vertical-align:-3px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:19px}.stats div{background:var(--mg-l);border-radius:24px;padding:18px;line-height:1.3}.stats div+div{background:var(--em-l)}.stats b{display:block;font:700 42px/1.05 Poppins,sans-serif}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:19px}.stats div{background:var(--mg-l);border-radius:14px;padding:18px;line-height:1.3}.stats div+div{background:var(--em-l)}.stats b{display:block;font:700 42px/1.05 Poppins,sans-serif}
 
-.seg{display:grid;grid-template-columns:1fr 1fr;background:#EFE6D0;border-radius:26px;padding:6px;margin-bottom:24px}
-.seg button{min-height:66px;border-radius:21px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px}.seg svg{width:32px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#EFE6D0;border-radius:16px;padding:6px;margin-bottom:24px}
+.seg button{min-height:66px;border-radius:12px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:10px}.seg svg{width:32px}
 .seg .on{background:#fff;box-shadow:var(--sh)}
 .lead{margin-bottom:22px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;align-items:start}
 .tiles h3{margin-top:12px}.tiles p{font-size:18px;line-height:1.32;color:var(--soft);margin-top:3px}
 .alarm{background:var(--red);color:#fff;margin-top:42px;padding-block:32px 34px}
-.alarm .r{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center;background:#fff;color:var(--ink);border-radius:24px;overflow:hidden;margin-bottom:14px;font-size:20px;font-weight:600;line-height:1.3;padding-right:14px}
+.alarm .r{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;margin-bottom:14px;font-size:20px;font-weight:600;line-height:1.3;padding-right:14px}
 .alarm .pic{border-radius:0;height:100%;min-height:124px;width:100%}.alarm .w{display:block;padding-inline:18px}.alarm .r p{padding-block:14px}.tiles>:last-child:nth-child(odd){grid-column:span 2}.tiles>:last-child:nth-child(odd) .pic,.tiles>:last-child:nth-child(odd) img{aspect-ratio:16/9}.alarm .low{background:var(--mg-l)}
 
 .dw{padding:20px 22px 24px}
@@ -85,13 +86,13 @@ button.day:disabled{color:#6E766F;cursor:default}.day.today{border-color:var(--i
 .pick{font-weight:600;color:var(--soft);margin:12px 0 10px}
 .foods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px;text-align:center;font-weight:600;font-size:18px;line-height:1.2}
 .ph{aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:9px}.f svg.ph{padding:20%;background:var(--em-l)}
-.list{border-radius:28px;padding:20px 16px 26px;margin-top:26px;background:var(--lb)}
+.list{border-radius:16px;padding:20px 16px 26px;margin-top:26px;background:var(--lb)}
 .list h2{display:flex;align-items:center;gap:12px;font-size:25px}.list h2 svg{width:44px;flex:none}
 .list .ph{border:4px solid #fff;box-shadow:0 0 0 3px var(--c)}
 
-.vid{border-radius:26px;overflow:hidden;box-shadow:var(--sh)}video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.start{width:100%;min-height:76px;background:var(--em);color:#fff;border-radius:24px;margin-top:16px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:14px}
-.mv{text-align:left;width:100%;padding:0}.mv img{aspect-ratio:4/3;object-fit:cover;border-radius:22px}.mv span{display:block;margin-top:10px;font-size:20px}.mv small{font:700 18px Mukta,sans-serif;color:var(--em)}
+.vid{border-radius:16px;overflow:hidden;box-shadow:var(--sh)}video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.start{width:100%;min-height:76px;background:var(--em);color:#fff;border-radius:14px;margin-top:16px;font-size:24px;display:flex;align-items:center;justify-content:center;gap:14px}
+.mv{text-align:left;width:100%;padding:0}.mv img{aspect-ratio:4/3;object-fit:cover;border-radius:12px}.mv span{display:block;margin-top:10px;font-size:20px}.mv small{font:700 18px Mukta,sans-serif;color:var(--em)}
 
 details.src{margin-top:34px;font-size:16px;color:var(--soft)}.src summary{background:#EFE6D0;color:var(--ink);font-size:18px}.src p{margin-top:12px;overflow-wrap:anywhere}.src a{color:var(--em-d)}
 
@@ -102,12 +103,11 @@ nav svg{display:block;width:62px;height:38px;padding:4px 16px;margin:0 auto 4px;
 nav .on{color:var(--em-d)}nav .on svg{background:var(--em);color:#fff}
 #sync{text-align:center;font-size:17px;color:var(--soft)}
 @media(max-width:345px){.foods{grid-template-columns:1fr 1fr}nav button{font-size:14px}nav svg{width:54px;padding-inline:12px}h1{font-size:28px}.tiles h3{font-size:18px}}
-@media(prefers-reduced-motion:no-preference){.blooms .done{animation:sw .6s ease-out}@keyframes sw{0%{transform:scale(.3) rotate(-40deg)}60%{transform:scale(1.15)}100%{transform:none}}}
 </style></head>
 <body>
 
 <section class="tab on" id="t-today">
-  <div class="hero" id="hero"><div><div id="heroArt"></div><div class="t"><h1 id="greet">Good morning, Jyotiba</h1><p id="date"></p></div></div></div>
+  <div class="hero"><div><img src="people/h-today.webp" alt=""><div class="t"><h1 id="greet">Good morning, Jyotiba</h1><p id="date"></p></div></div></div>
   <div class="in">
     <div class="progress hd" id="prog" role="status"><span class="blooms" id="blooms"></span><span id="progT">0 of 3 done</span></div>
     <div class="sec"><h2 id="listTitle">Your 3 jobs today</h2><div id="tasks"></div><p id="sync"></p></div>
@@ -123,7 +123,7 @@ nav .on{color:var(--em-d)}nav .on svg{background:var(--em);color:#fff}
 </section>
 
 <section class="tab" id="t-care">
-  <div class="hero" style="--hb:#BFDFC9"><div data-hero="care"><div class="t"><h1>Foot care</h1><p>Help your foot ulcer heal</p></div></div></div>
+  <div class="hero"><div><img src="people/h-care.webp" alt=""><div class="t"><h1>Foot care</h1><p>Help your foot ulcer heal</p></div></div></div>
   <div class="in sec">
     <p class="lead"><b>A foot ulcer is an open wound.</b> High sugar makes the foot numb and slow to heal, so it needs care every day.</p>
     <div class="seg"><button class="on" data-s="do" aria-pressed="true"><i data-i="1"></i>Do</button><button data-s="no" aria-pressed="false"><i data-i="0"></i>Don't</button></div>
@@ -133,7 +133,7 @@ nav .on{color:var(--em-d)}nav .on svg{background:var(--em);color:#fff}
 </section>
 
 <section class="tab" id="t-diet">
-  <div class="hero" style="--hb:#FBC98C"><div data-hero="diet"><div class="t"><h1>Eat well, heal well</h1><p>Real food, right amounts</p></div></div></div>
+  <div class="hero"><div><img src="people/h-diet.webp" alt=""><div class="t"><h1>Eat well, heal well</h1><p>Real food, right amounts</p></div></div></div>
   <div class="in sec"><h2>Fill your plate like this</h2>
     <div class="dw"><div class="dish" role="img" aria-label="A plate: half vegetables, a quarter roti, a quarter dal"><div><img src="food/sabzi.webp" alt=""><b>Half<br>sabzi</b></div><div><img src="food/jowar.webp" alt=""><b>Quarter<br>roti</b></div><div><img src="food/dal.webp" alt=""><b>Quarter<br>dal</b></div></div></div>
     <div class="key"><p><b>Half: vegetables</b>Sabzi, palya, salad, methi, cabbage, beans, bhindi</p><p><b>A quarter: grains</b>Jowar or bajra roti, ragi, a little rice</p><p><b>A quarter: protein</b>Dal, chana, curd, paneer, egg, fish</p></div>
@@ -144,12 +144,12 @@ nav .on{color:var(--em-d)}nav .on svg{background:var(--em);color:#fff}
   <div class="in"><div class="sec"><h2>Your meals for the day</h2><div id="meals"></div></div><div id="lists"></div>
     <details class="src"><summary>Sources and photo credits</summary>
       <p>Medical content: Archith Boloor, Exam Preparatory Manual for Undergraduates: General Medicine (complications of diabetes). Malaysian CPG Management of Type 2 Diabetes Mellitus, 6th ed., 2020. This app is for education and does not replace the doctor's advice.</p>
-      <p>Food photos, cropped:</p><p id="credits"></p></details>
+      <p>The people in the photos are not patients of this app. Photos, cropped (one brightened):</p><p id="credits"></p></details>
   </div>
 </section>
 
 <section class="tab" id="t-move">
-  <div class="hero" style="--hb:#F6C2B0"><div data-hero="move"><div class="t"><h1>Chair exercise</h1><p>6 minutes, sitting down</p></div></div></div>
+  <div class="hero"><div><img src="moves/poster.webp" alt=""><div class="t"><h1>Chair exercise</h1><p>6 minutes, sitting down</p></div></div></div>
   <div class="in">
     <div class="sec"><div class="vid"><video id="vid" src="exercise.mp4" poster="moves/poster.webp" controls playsinline preload="metadata" aria-label="Six minute chair exercise video"></video></div>
       <button class="start" id="start"><i class="play"></i><span>Start exercise</span></button>
@@ -163,161 +163,10 @@ nav .on{color:var(--em-d)}nav .on svg{background:var(--em);color:#fff}
 <nav aria-label="Main"><div id="nav"></div></nav>
 
 <script>
-// All pictures in the app are drawn here as SVG. scene('name') returns one 320x240 picture.
-const ART=(()=>{
-const S='#B0734B',Sd='#8E5535',Sl='#C78C62',INK='#2B2320',W='#FFFDF7',HAIR='#F7F4EC',HS='#D8D2C4',
- KU='#FFF3DA',KS='#EBD9B4',VE='#1F6B57',VS='#164F40',PA='#F3EAD7',PS='#D9CBAE',MG='#F2A32C',MD='#D47F14',CO='#DE6348',CD='#B94831',TE='#2B8276',
- SAND='#F8E3BC',SAGE='#CFE5D6',SKY='#CBE5EE',ROSE='#F9D6CA',WOOD='#A9683C',WD='#8A5029';
-const p=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,
- l=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`,
- c=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,
- e=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`,
- r=(x,y,w,h,f,q=0,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${t}/>`,
- g=(x,y,s,k,t=0)=>`<g transform="translate(${x} ${y}) rotate(${t}) scale(${Array.isArray(s)?s.join(' '):s})">${k}</g>`;
-const room=(w,f,y=186)=>r(0,0,320,240,w)+r(0,y,320,240-y,f)+r(0,y,320,5,'#fff',0,'opacity=".45"');
-
-/* people: head centre is 0,0 and the face is about 60 wide */
-function face(o={}){const t=o.turn||0,m=o.mood||'smile',sk=o.skin||S,sd=o.shade||Sd;
- const eye=m==='shut'||m==='pain'?l(`M${t-15} -1q4 ${m==='pain'?-4:4} 8 0M${t+7} -1q4 ${m==='pain'?-4:4} 8 0`,INK,2.6):c(t-11,-1,2.900,INK)+c(t+11,-1,2.900,INK);
- const mouth={smile:l(`M${t-8} 25q8 8 16 0`,'#6B2E22',2.800),open:p(`M${t-8} 24h16q-1 11 -8 11t-8-11Z`,'#6B2E22')+p(`M${t-5} 31q5-4 10 0q-2 4-5 4t-5-4Z`,CO),sad:l(`M${t-7} 30q7-7 14 0`,'#6B2E22',2.800),pain:l(`M${t-7} 29q7-7 14 0`,'#6B2E22',2.800),shut:l(`M${t-6} 27q6 4 12 0`,'#6B2E22',2.800),sip:e(t,27,4,3.500,'#6B2E22')}[m];
- return {eye,mouth,t,sk,sd}}
-const FACE='M-29-14C-29-46 29-46 29-14L28 8C27 30 13 41 0 41S-27 30-28 8Z';
-function jy(o={}){const f=face(o),t=f.t,worry=/sad|pain/.test(o.mood||'');
- return r(-12,26,24,28,Sd,8)+e(-30,2,6.500,9.500,S)+e(30,2,6.500,9.500,Sd)+p(FACE,S)+p('M10-37C23-33 29-26 29-14L28 8C27 30 13 41 0 41C16 34 21 18 20 0C20-16 17-28 10-37Z',Sd,'opacity=".32"')
- +c(t-17,13,6,CO,'opacity=".28"')+c(t+17,13,6,CO,'opacity=".28"')
- +p('M-32 0C-40-32-22-52 3-51C28-51 39-30 32 0C30-13 27-22 17-28C4-23-12-24-20-30C-27-22-30-12-32 0Z',HAIR)+p('M17-28C27-22 30-13 32 0C37-22 31-40 16-48C22-40 22-34 17-28Z',HS)+l('M-20-38q9-7 20-7',HS,2)
- +l(worry?`M${t-17}-11l11-5M${t+17}-11l-11-5`:`M${t-18}-13q6-5 12-2M${t+18}-13q-6-5-12-2`,HAIR,4.200)+f.eye
- +`<g fill="#fff" fill-opacity=".16" stroke="${INK}" stroke-width="2.200"><circle cx="${t-11}" cy="-1" r="9.600"/><circle cx="${t+11}" cy="-1" r="9.600"/></g>`+l(`M${t-1.500}-2h3M${t-20.500}-3L-29-5M${t+20.500}-3L29-5`,INK,2.200)
- +l(`M${t} 3q5 7-1 10`,Sd,2.800)+f.mouth+p(`M${t-18} 22C${t-14} 12 ${t-5} 12 ${t} 16C${t+5} 12 ${t+14} 12 ${t+18} 22C${t+11} 24 ${t+4} 23 ${t} 20.500C${t-4} 23 ${t-11} 24 ${t-18} 22Z`,HAIR)}
-function wi(o={}){const f=face({...o,skin:Sl}),t=f.t,H='#5A5458';
- return c(20,-34,15,H)+c(20,-34,9,'none',`stroke="#8B858A" stroke-width="2"`)+c(9,-44,4.500,MG)+c(30,-45,4.500,MG)+c(20,-50,4.500,W)+p('M-34 6C-40-32-22-50 0-50S40-32 34 6C34 18 28 24 24 26H-24C-28 24-34 18-34 6Z',H)+r(-11,26,22,28,S,8)+p(FACE,Sl)
- +p('M0-40C-18-38-29-22-30 0C-36-30-20-47 0-47S36-30 30 0C29-22 18-38 0-40Z',H)+l('M0-46V-34M-13-41q-9 6-12 16M13-41q9 6 12 16','#A9A3A6',2)
- +c(t,-17,3.200,CD)+l(`M${t-17}-9q6-5 11-1M${t+17}-9q-6-5-11-1`,H,2.800)+f.eye+l(`M${t} 3q4 6-1 9`,S,2.600)+c(t-17,12,6,CO,'opacity=".3"')+c(t+17,12,6,CO,'opacity=".3"')+f.mouth+c(-30,15,3.200,MG)+c(30,15,3.200,MG)}
-function dr(o={}){const f=face(o),t=f.t,H='#2E2624';
- return r(-12,26,24,28,Sd,8)+e(-30,2,6.500,9.500,S)+e(30,2,6.500,9.500,Sd)+p(FACE,S)+p('M10-37C23-33 29-26 29-14L28 8C27 30 13 41 0 41C16 34 21 18 20 0C20-16 17-28 10-37Z',Sd,'opacity=".28"')+p('M-31 0C-40-34-24-54 6-53C30-52 38-30 31 0C30-11 28-18 24-24C8-18-10-22-19-31C-24-22-29-14-31 0Z',H)
- +l(`M${t-18}-12q6-5 12-2M${t+18}-12q-6-5-12-2`,H,3.400)+f.eye+l(`M${t} 3q5 7-1 10`,Sd,2.800)+f.mouth}
-const hand=(x,y,t=0,s=1,k=S)=>g(x,y,s,e(0,0,9.500,8.500,k)+l('M-3-6q5-7 10-5',k,6)+l('M3 1h7M2 5h6',Sd,1.500,'opacity=".6"'),t);
-const arm=(d,col,w=22)=>l(d,col,w);
-// chest up. arms: sleeve path, forearm path, hand [x,y,rot]
-function bust(h,o={}){const a=o.arms||[],doc=o.kind==='dr',lady=o.kind==='wi';
- const body=lady?p('M-46 66C-44 52-20 47 0 47S44 52 46 66L54 190H-54Z',CD)+p('M-46 66C-40 54-26 49-14 48L52 150L54 190H-54Z',MG)+l('M-16 49L52 148',MD,5)+l('M-28 52L50 166','#FBE0A6',2,'stroke-dasharray="1 7"')
-  :doc?p('M-50 66C-48 52-20 46 0 46S48 52 50 66L56 190H-56Z',W)+p('M-14 47L0 74L14 47Z',TE)+l('M-15 47L-3 82V190M15 47L3 82','#D5DCDD',3)+l('M-19 50C-22 84-8 86-8 98M19 50C22 80 24 84 24 94','#3B4A4E',4)+c(24,99,6.500,'#8FA1A5')+c(-8,102,3,'#8FA1A5')
-  :p('M-50 66C-48 52-20 46 0 46S48 52 50 66L56 190H-56Z',KU)+p('M-46 58C-36 50-24 48-15 47L-6 190H-54L-49 70Z',VE)+p('M46 58C36 50 24 48 15 47L6 190H54L49 70Z',VS)+l('M0 58V190',KS,2)+c(0,72,2.200,MD)+c(0,92,2.200,MD)+c(0,112,2.200,MD)+p('M-15 47Q0 62 15 47L11 44Q0 54-11 44Z',W);
- const sl=lady?CD:doc?W:KU,sk=lady?Sl:S;
- const A=a.map(q=>arm(q[1],sk,15)+arm(q[0],doc?'#E3E9E8':lady?'#A23F2B':KS,24)+arm(q[0],sl,20)+(q[2]?hand(...q[2],1.050,sk):''));
- return (o.back||'')+body+h+(o.mid||'')+A.join('')+(o.front||'')}
-
-/* props */
-const glass=(x,y,s=1,f='#7CC4E8')=>g(x,y,s,p('M-13-20H13L10 20Q9 23 6 23H-6Q-9 23-10 20Z','#EAF6FA')+p('M-11.500-8H11.500L9.500 19Q9 21 6 21H-6Q-9 21-9.500 19Z',f)+l('M-7-14L-5 14','#fff',2.500,'opacity=".8"'));
-const pill=(x,y,s=1,t=0)=>g(x,y,s,r(-14,-6.500,28,13,W,6.500)+p('M0-6.500H-7.500A6.500 6.500 0 0 0-7.500 6.500H0Z',CO)+l('M-8-2.500H8','#fff',2,'opacity=".6"'),t);
-const strip=(x,y,s=1,t=0)=>g(x,y,s,r(-30,-20,60,40,'#C9D3D6',5)+r(-30,-20,60,40,'#fff',5,'opacity=".25"')+[-18,0,18].map(a=>[-9,9].map(b=>c(a,b,6.500,CO)+c(a-1.800,b-1.800,2,'#fff','opacity=".7"')).join('')).join(''),t);
-const win=(x,y,w,h,mode='day')=>{const sky={day:'#BFE3EF',morn:'#FCE0A0',eve:'#F6B07C',night:'#27426F'}[mode],id='w'+(++win.n);return r(x-7,y-7,w+14,h+14,WOOD,4)+`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`+r(x,y,w,h,sky)+(mode==='night'?c(x+w*.66,y+h*.34,h*.17,'#FCEBC0')+c(x+w*.74,y+h*.29,h*.15,sky)+[[.2,.2],[.35,.5],[.15,.62],[.45,.22]].map(q=>c(x+w*q[0],y+h*q[1],1.800,'#fff')).join(''):c(x+w*.64,y+h*(mode==='eve'?.62:.38),h*.18,mode==='eve'?'#F26B3A':MG)+(mode==='day'?e(x+w*.25,y+h*.3,w*.17,h*.07,'#fff')+e(x+w*.36,y+h*.26,w*.11,h*.08,'#fff'):''))+e(x+w*.2,y+h,w*.45,h*.27,mode==='night'?'#1C3A45':'#6FAE7D')+e(x+w*.85,y+h*1.03,w*.4,h*.35,mode==='night'?'#17323B':'#4C9468')+'</g>'+l(`M${x+w/2} ${y}V${y+h}`,WOOD,4)+r(x-11,y+h+4,w+22,7,WD,2)};win.n=0;
-const plant=(x,y,s=1)=>g(x,y,s,[[-26,-52,-30],[24,-56,28],[-10,-74,-8],[12,-78,12],[-34,-26,-62],[34,-28,60]].map(q=>l(`M0-4Q${q[0]*.3} ${q[1]*.6} ${q[0]} ${q[1]}`,'#2F6E4C',3)+g(q[0],q[1],1,p('M0 14C-12 4-10-14 0-24C10-14 12 4 0 14Z','#3F8B5E')+l('M0 10V-16','#2F6E4C',1.500),q[2])).join('')+p('M-20-6H20L15 28H-15Z',CO)+r(-23,-10,46,9,CD,3));
-const marigold=(x,y,q=12,f=MG)=>c(x,y,q,f)+[...Array(9)].map((_,i)=>c(x+Math.cos(i*.698)*q*.82,y+Math.sin(i*.698)*q*.82,q*.4,f)).join('')+[...Array(7)].map((_,i)=>c(x+Math.cos(i*.898)*q*.45,y+Math.sin(i*.898)*q*.45,q*.3,f===MG?MD:'#F8D888')).join('')+c(x,y,q*.24,f===MG?'#B9620B':MG);
-const mirror=(x,y,s=1,t=0,k='')=>g(x,y,s,r(-6,36,12,44,WD,6)+c(0,0,40,WOOD)+c(0,0,33,'#D3ECF2')+k+l('M-20-8L-6-22M-14 4L4-14','#fff',4,'opacity=".75"'),t);
-const bottle=(x,y,s=1,t=0)=>g(x,y,s,r(-7,-46,14,12,TE,3)+p('M-8-36H8C9-26 19-24 19-12V34Q19 40 13 40H-13Q-19 40-19 34V-12C-19-24-9-26-8-36Z','#DFF2F7')+r(-19,-4,38,26,'#fff')+p('M0-1C6 7 8 10 8 13A8 8 0 0 1-8 13C-8 10-6 7 0-1Z','#4AA3CF'),t);
-const drop=(x,y,s=1,f='#59B2DB')=>g(x,y,s,p('M0-11C6-3 9 1 9 5.500A9 9 0 0 1-9 5.500C-9 1-6-3 0-11Z',f)+l('M-4 5q0 4 3 5','#fff',2,'opacity=".7"'));
-const cross=(x,y,s=1)=>g(x,y,s,c(0,0,22,CD)+l('M-9-9L9 9M9-9L-9 9','#fff',6.500));
-const tick=(x,y,s=1)=>g(x,y,s,c(0,0,22,VE)+l('M-10 1L-3 8L10-7','#fff',6.500));
-// big foot from the side, toes to the left; heel bottom at about 40,58
-const LEG='M0-120V-12C0 4-14 13-34 21C-58 30-79 34-81 47C-82 56-74 59-62 59H22C40 59 45 46 41 30C37 16 36 0 36-120Z';
-const foot=(x,y,s=1,o={})=>g(x,y,s,p(LEG,o.skin||S)+p('M20-120V-6C20 16 24 34 10 42C-8 50-50 48-78 56Q-73 59-62 59H22C40 59 45 46 41 30C37 16 36 0 36-120Z',Sd,'opacity=".3"')
- +(o.wrap?p('M-22 16C-48 25-82 32-83 47C-84 58-74 61-62 61H-8C-2 46-8 28-22 16Z',W)+p('M-14 38C-30 50-62 50-82 52Q-78 61-62 61H-8Q-5 50-14 38Z','#E2DCCD')+l('M-36 23Q-24 40-28 60M-56 31Q-46 44-50 60','#CFC7B4',2.500):l('M-66 38q-5 4-4 9M-55 35q-4 3-4 8',Sd,2.500)+p('M-80 44q5-7 11-5l-2 5q-5 0-9 0Z','#E9BFA0'))
- +(o.sore?e(-34,40,15,9,'#D8402F')+e(-34,40,9,5,'#8E1C1C')+e(-31,39,3.500,2,'#F0D58A'):'')+(o.cuff!==0?p('M-5-124H41V-78Q18-70-5-78Z',o.pant||PA)+l('M-5-80Q18-72 41-80',PS,3):'')+(o.k||''),o.t||0);
-const SC={};
-const NIGHT='#2B4672',cup=(x,y,s=1)=>g(x,y,s,l('M16-6q14 0 12 12-2 9-14 9',W,5)+p('M-20-14H20L15 20Q14 25 8 25H-8Q-14 25-15 20Z',W)+e(0,-14,20,5,'#B4692F')+l('M-7-26q-6-7 0-13t0-12M7-26q-6-7 0-13t0-12','#fff',3,'opacity=".8"'));
-const clock=(x,y,s=1)=>g(x,y,s,c(0,0,36,CD)+c(0,0,29,W)+l('M0-24v3M0 21v3M-24 0h3M21 0h3',INK,3)+l('M0 0V-17M0 0L12 7',INK,4.500)+c(0,0,3.500,CD));
-const lamp=(x,y,s=1)=>g(x,y,s,c(0,-30,58,'#FFC95C','opacity=".17"')+r(-3,-20,6,60,WD)+r(-18,38,36,7,WD,3)+p('M-18-56H18L30-16H-30Z',MG));
-const shoe=(x,y,s=1,f=VE,t=0)=>g(x,y,s,p('M34-34H4C2-20-10-12-30-8C-48-5-56 0-56 12H42V-20Q42-30 34-34Z',f)+p('M4-34H34Q40-32 41-26L8-22Q3-28 4-34Z',VS)+r(-58,10,102,9,W,4)+r(-58,16,102,5,'#CFC7B4',2)+r(-14,-22,26,8,MG,3,'transform="rotate(-24 0 -18)"'),t);
-const legs=(o={})=>p('M-44 160H44L40 304H8L0 206L-8 304H-40Z',PA)+p('M0 206L44 160L40 304H8Z',PS,'opacity=".6"')+(o.bare?e(-26,312,20,9,S)+e(26,312,20,9,Sd):p('M-44 304h36v12q0 4-4 4h-32q-6 0-6-6t6-10ZM8 304h36q6 4 6 10t-6 6H12q-4 0-4-4Z',VE));
-const seat=(h,o={})=>r(-76,44,152,150,WOOD,16)+r(-60,60,120,120,WD,8)+l('M-68 196V300M68 196V300',WD,13)+bust(h,o)+r(-82,190,164,20,WOOD,8)
- +p('M-54 158H54L70 196Q76 214 58 216H12L0 196L-12 216H-58Q-76 214-70 196Z',PA)+p('M0 160V196L12 216H58Q76 214 70 196L54 158Z',PS,'opacity=".55"')
- +p('M-68 206H-18L-24 288H-60ZM68 206H18L24 288H60Z',PA)+p('M68 206H42L40 288H60Z',PS)+l('M-66 208Q-42 220-18 210M66 208Q42 220 18 210',PS,3)
- +p('M-62 286h40v14q0 6-6 6h-40q-8 0-8-7 0-7 14-13ZM62 286h-40v14q0 6 6 6h40q8 0 8-7 0-7-14-13Z',VE);
-const RELAX=[['M-46 74L-58 118','M-58 118L-38 150',[-35,153,20]],['M46 74L58 118','M58 118L38 150',[35,153,-20]]];
-const UP=[['M-46 72L-78 38','M-78 38L-72-22',[-71,-30,-10]],['M46 72L78 38','M78 38L72-22',[71,-30,10]]];
-const O={
- eye:(x,y,s)=>g(x,y,s,p('M-62 0C-34-40 34-40 62 0C34 40-34 40-62 0Z',W)+l('M-54-2q12 2 16 10M54-2q-12 2-16 10M-46 10q8-1 13 4',CO,2.200)+c(0,0,25,WOOD)+c(0,0,25,'none',`stroke="${WD}" stroke-width="4"`)+c(0,0,12,INK)+c(8,-9,5.500,'#fff')+l('M-62 0C-34-40 34-40 62 0',Sd,6)),
- brain:(x,y,s)=>g(x,y,s,p('M-8-44C-26-54-44-42-44-28C-62-24-62 0-50 8C-52 26-34 36-22 30C-12 40 0 36 4 28L10 48L24 46L20 28C40 34 54 20 48 6C62-6 54-28 40-28C36-46 14-54-8-44Z','#EE9C93')+l('M-8-42Q-2-28-12-20T-6 4M-42-26Q-30-28-26-18M-48 6Q-36 4-34-6M-22 28Q-22 16-10 14M38-26Q24-26 22-12T36 4M4 28Q4 14 16 12M10-34Q8-24 14-20','#C9665F',4)),
- heart:(x,y,s)=>g(x,y,s,l('M-16-28C-20-56 14-62 16-34','#3E77B0',15)+l('M6-26C4-60 38-58 36-32',CD,15)+l('M14-46V-60M26-46V-60',CD,8)+p('M-44-18C-52 14-26 46 12 58C44 40 56 6 42-18C30-36 6-32-2-22C-14-36-38-36-44-18Z',CO)+p('M42-18C56 6 44 40 12 58C30 30 34 4 24-28Q36-28 42-18Z',CD)+l('M-6-20Q-2 10 14 34M0 6Q-14 12-20 24M4 16Q18 12 26 0','#F7C7A9',3)+l('M-34-12q-4 14 4 26','#fff',4,'opacity=".5"')),
- kidneys:(x,y,s)=>g(x,y,s,l('M-6-46V54',CD,9)+l('M6-46V54','#3E77B0',9)+[1,-1].map(k=>g(0,0,[k,1],l('M8-12H22',CD,6)+l('M24 0Q16 24 16 54',MG,6)+p('M38-42C62-40 68-10 58 12C50 30 30 30 28 14C27 4 34 0 32-8C30-14 22-18 22-26C22-36 28-43 38-42Z','#B4483F')+p('M38-42C62-40 68-10 58 12C52 24 42 28 35 24C52 10 54-22 38-42Z','#8F332D'))).join('')),
- nerve:(x,y,s)=>foot(x,y,s,{k:l('M18-70V-6Q16 20-10 28T-64 44M18-20Q20 20 14 42M-4 24Q-14 38-30 44M2 20Q-20 22-40 32',MG,4)+[[18,-40],[14,42],[-30,44],[-64,44],[-40,32]].map(q=>c(...q,4.500,'#FFE3A0')).join('')}),
- foot:(x,y,s)=>foot(x,y,s,{wrap:1})};
-const table=(y=200)=>r(0,y,320,240-y,WOOD)+r(0,y,320,6,'#C68552');
-const man=(x,y,s,o,b)=>g(x,y,s,bust(jy(o),b));
-const badge=(k)=>(k?tick:cross)(286,34,1.050);
-const EATARMS=[['M44 72L66 104','M66 104L46 74',null],['M-44 72L-60 112','M-60 112L-24 104',[-20,103,-10]]];
-const med=(m)=>man(116,92,1.120,{turn:4},{arms:EATARMS,front:hand(43,64,-60)+pill(38,48,.85,-30)})+table()+glass(214,176,1.150)+strip(268,188,.75,-6);
-Object.assign(SC,{
- medM:()=>room(SAND,WOOD)+win(206,30,84,96,'morn')+med(),
- medN:()=>room(NIGHT,WD)+win(214,24,80,92,'night')+lamp(34,152,.9)+med(),
- wound:()=>room(ROSE,'#EDB7A5')+g(66,96,.95,bust(wi({turn:6}),{kind:'wi',arms:[['M-42 72L-34 116','M-34 116L10 122',null],['M42 74L58 106','M58 106L92 98',null]]}))+r(120,196,200,44,TE,10)+foot(214,134,1.050,{wrap:1})+hand(124,176,-10,1.500,Sl)+l('M66 206L112 180',Sl,17),
- s1:()=>room(SKY,'#A9D2DE',200)+l('M160 0V34Q160 46 172 46H190','#93A3A8',16)+r(182,40,16,18,'#7A8B90',3)+l('M184 62V108M193 62V112','#6DBBDF',6)+l('M30 220L118 146',S,30)+l('M300 220L226 146',S,30)+g(148,136,1,p('M-34 14C-40-10-10-22 20-14C44-8 60 4 62 18C50 30 0 38-34 14Z',S)+l('M-6-12Q26-10 52 10M-14-4Q18 2 44 20',Sd,3))+[[120,130,13],[146,118,17],[176,124,15],[202,138,12],[160,146,11],[132,150,9],[186,150,9]].map(q=>c(...q,'#fff','opacity=".92"')).join('')+r(20,170,54,26,CO,9)+r(26,174,30,6,'#fff',3,'opacity=".5"')+drop(150,196,.8)+drop(184,206,.8),
- s2:()=>room(SAND,'#EBC98E')+foot(196,128,1.200,{wrap:1})+l('M120 190C84 176 70 200 50 176S40 126 70 122',W,17)+l('M120 190C84 176 70 200 50 176S40 126 70 122','#D9D0BC',1.500)+l('M8 70L66 114',S,24)+hand(72,118,30,1.600),
- s3:()=>room(SKY,'#A9D2DE')+foot(206,128,1.200,{sore:1})+bottle(78,60,1.150,118)+[[128,96],[138,118],[134,142],[148,158]].map((q,i)=>drop(q[0],q[1],.8)).join('')+l('M0 20L52 48',S,24)+hand(62,50,20,1.600),
- s4:()=>room(SAGE,'#A9CDB4')+r(70,204,250,36,W)+foot(196,128,1.200,{wrap:1})+g(56,166,1,e(0,30,34,12,'#E2DCCD')+r(-34,-22,68,52,W)+e(0,-22,34,12,'#EFE9DB')+e(0,-22,17,6,'#CFC7B4')+l('M34 20q24 4 26 18',W,10))+tick(56,54,1.100),
- mirror:()=>room(SAGE,'#A9CDB4')+foot(204,122,1.200)+mirror(74,96,1.050,16,g(4,6,1,p('M-26 14C-30 0-22-10-4-14C10-16 24-10 26 4L22 22H-18Z',S)+[-20,-12,-4,4].map((a,i)=>c(a,-5-i*2,4.500-i*.2,S)+c(a,-7-i*2,2,'#E9BFA0')).join(''))+'')+hand(56,164,10,1.700)+l('M20 236L50 178',S,24),
- s6:()=>room(SKY,'#9CC4A6',196)+r(70,52,180,150,W,4)+r(60,42,200,18,CD,4)+r(138,132,44,70,TE,3)+l('M160 134V200',W,3)+[[86,80],[208,80],[86,136],[208,136]].map(q=>r(q[0],q[1],28,32,'#8FC9DA',3)).join('')+c(160,86,23,CD)+r(155,72,10,28,W,2)+r(146,81,28,10,W,2)+plant(36,206,.55)+plant(284,206,.55),
- wash:()=>room(SKY,'#A9D2DE')+g(188,96,1,l('M-34-96V26','#93663F',0)+p('M-34-100H8V46H-34ZM36-100H78V46H36Z',S)+p('M-14-100H8V46H-14ZM56-100H78V46H56Z',Sd,'opacity=".3"')+p('M-40-104H14V-52Q-14-44-40-52ZM30-104H84V-52Q56-44 30-52Z',PA))+e(210,150,102,20,'#6DBBDF')+[[140,146,12],[162,156,9],[262,146,13],[284,152,8],[210,158,11]].map(q=>c(...q,'#fff','opacity=".9"')).join('')+p('M106 152H314L290 214Q288 222 278 222H142Q132 222 130 214Z',TE)+l('M110 156H310','#3FA294',8)+r(18,176,62,20,W,6)+r(18,192,62,20,MG,6)+r(34,152,34,22,CO,8),
- bathe:()=>room(SKY,'#A9D2DE',206)+l('M0 40H320M0 90H320M0 140H320M60 0V206M140 0V206M220 0V206M300 0V206','#fff',2,'opacity=".5"')+man(120,100,1.080,{turn:3,mood:'open'},{front:p('M-52 68C-48 54-20 48-12 44H12C20 48 48 54 52 68L60 190H-60Z',S)+p('M12 44C20 48 48 54 52 68L60 190H26Z',Sd,'opacity=".3"')+l('M-34 66Q-20 62-8 68M34 66Q20 62 8 68',Sd,2.500)+p('M-54 58Q0 84 54 58V84Q0 108-54 84Z',W)+l('M-54 82Q0 106 54 82','#CFC7B4',3)+[[-40,-44],[44,-30],[-48,14],[48,20]].map(q=>drop(...q,.8)).join('')})+p('M214 160H292L284 224H222Z',CO)+e(253,160,39,9,'#6DBBDF')+l('M214 160C214 116 292 116 292 160','#8FA1A5',4),
- shoes:()=>room(SAND,'#D9A96A')+r(0,176,320,64,'#C98F52')+l('M0 206H320','#B77C40',3)+shoe(168,186,2,TE)+p('M158-10V100Q180 116 238 112V-10Z',PA)+l('M160 98Q190 112 236 106',PS,4)+r(166,108,64,20,W,4),
- ontime:()=>room(SAGE,'#A9CDB4')+table(196)+clock(92,120,1.600)+strip(228,160,1.350,-8)+pill(206,108,1.200,-24)+pill(256,102,1.200,18),
- sugar:()=>room(ROSE,'#EDB7A5')+g(222,120,1.250,r(-38,-62,76,124,TE,20)+r(-28,-48,56,46,'#E3F3DE',7)+`<text x="0" y="-15" font-family="Poppins,Arial" font-weight="700" font-size="29" text-anchor="middle" fill="${INK}">110</text>`+c(0,28,13,W)+c(0,28,7,MG)+r(-8,-82,16,24,W,3)+r(-8,-82,16,8,CD,3))+l('M-6 210L74 146',S,48)+l('M70 142L132 72',S,25)+l('M92 160L132 150M88 178L122 178',S,22)+e(136,66,8,9,'#D99B75','transform="rotate(38 136 66)"')+drop(150,38,1.100,'#C92F2F'),
- walker:()=>room(SKY,'#A9CDB4',206)+plant(40,214,.75)+win(236,30,60,70,'day')+g(156,50,.560,legs()+bust(jy({mood:'smile'}),{arms:[['M-46 74L-70 118','M-70 118L-66 162',null],['M46 74L70 118','M70 118L66 162',null]]})+l('M-66 170L-80 322M66 170L80 322','#7D8F95',10)+l('M-66 170Q-66 200-40 200H40Q66 200 66 170M-72 236H72','#93A3A8',9)+l('M-74 168H-54M74 168H54',INK,13)+hand(-65,164,0,1.100)+hand(65,164,0,1.100)+r(-87,314,15,12,INK,3)+r(72,314,15,12,INK,3)),
- move:()=>room(SAND,'#E2B877',206)+plant(284,216,.8)+g(150,66,.500,seat(jy({mood:'open'}),{arms:UP}))+l('M88 34q-12 10-14 26M212 34q12 10 14 26',MG,5),
- clinic:()=>room(SAGE,'#A9CDB4')+r(126,14,62,70,W,5)+r(126,14,62,18,CD,5)+[0,1,2].map(a=>[0,1,2].map(b=>c(140+a*17,45+b*13,4,a===1&&b===1?CD:'#D5CDBB')).join('')).join('')+g(222,98,1.120,bust(dr({turn:-5}),{kind:'dr'}))+g(92,108,1.060,bust(jy({turn:5}),{})),
- barefoot:()=>room(SKY,'#C9A673',178)+foot(190,122,1.220)+p('M52 202L60 172L72 202Z','#8FA1A5')+p('M96 206L106 184L118 206Z','#B7D9E2')+[[30,212],[140,222],[270,214]].map(q=>e(...q,9,4,'#A98350')).join('')+badge(),
- skip:()=>room(SAND,WOOD)+med()+badge(1),
- hot:()=>room(ROSE,'#EDB7A5')+foot(206,122,1.180)+g(72,150,1.150,r(-14,-66,28,16,WD,4)+p('M-12-52H12V-36C36-34 42-22 42-8V44Q42 58 28 58H-28Q-42 58-42 44V-8C-42-22-36-34-12-36Z',CD)+l('M-24-14V40M-8-14V40M8-14V40M24-14V40','#F0A08C',3.500))+l('M40 60q-9-10 0-20t0-20M72 54q-9-10 0-20t0-20M104 60q-9-10 0-20t0-20',CO,5)+badge(),
- cut:()=>room(SAGE,'#A9CDB4')+foot(206,122,1.180,{k:c(-46,36,6,'#E9BFA0')})+g(84,128,1.150,l('M-26-26L30 24M-26 26L30-24','#8FA1A5',11)+c(-36,-32,14,'none',`stroke="${CO}" stroke-width="8"`)+c(-36,32,14,'none',`stroke="${CO}" stroke-width="8"`)+c(0,0,4,INK),28)+badge(),
- wet:()=>room(SKY,'#8CC6DD',184)+foot(200,122,1.200,{wrap:1})+e(120,206,96,13,'#6DBBDF')+[[60,60],[100,36],[42,112],[92,96],[132,72],[70,150]].map(q=>drop(...q,1.050)).join('')+badge(),
- ignore:()=>room(ROSE,'#EDB7A5')+g(66,92,1,bust(dr({turn:5}),{kind:'dr'}))+foot(222,124,1.120,{sore:1})+badge(1),
- smoke:()=>room(SAND,'#D9A96A')+g(100,150,1,r(-64,-12,96,24,W,3)+r(32,-12,42,24,MG,3)+r(-78,-12,16,24,'#8C8680',3)+c(-78,0,8,CD)+l('M-80-26q-16-16 0-32t0-34','#B7AFA2',7),-8)+g(228,140,1.200,l('M30-18q26 0 26 24t-26 24','#EAF6FA',9)+r(-32,-44,64,90,MG,8)+l('M-14-24V30M4-24V30M20-24V30',MD,5)+[[-24,-46,14],[-6,-54,17],[16,-52,15],[28,-42,11]].map(q=>c(...q,W)).join('')+r(-32,-46,64,14,W,4))+badge(),
- sit:()=>room(SAGE,'#A9CDB4')+r(36,96,220,112,TE,20)+r(20,132,44,82,'#23695F',16)+r(228,132,44,82,'#23695F',16)+g(146,84,.980,bust(jy({mood:'shut'}),{arms:[['M-46 74L-62 116','M-62 116L-22 134',[-18,135,0]],['M46 74L62 116','M62 116L18 126',[14,126,0]]]}))+r(56,204,180,14,'#3FA294',6)+clock(48,48,.85)+badge(),
- pus:()=>room(ROSE,'#EDB7A5')+foot(200,122,1.250,{sore:1})+l('M136 128q-8-9 0-18t0-18M160 116q-8-9 0-18t0-18M112 138q-8-9 0-18t0-18','#7FA34A',5),
- fever:()=>room(SKY,'#A9D2DE')+r(60,60,200,140,W,22)+man(160,100,1.250,{mood:'sad'},{front:p('M-74 84Q0 58 74 84V190H-74Z',CO)+l('M-70 100Q0 76 70 100',CD,4)+l('M8 27L46 15','#EAF6FA',7)+l('M24 22L44 16',CD,3)})+[[92,54],[230,64]].map(q=>drop(...q,1)).join(''),
- chest:()=>room(ROSE,'#EDB7A5')+c(160,170,96,'#fff','opacity=".35"')+man(160,92,1.250,{mood:'pain'},{front:c(26,96,34,CD,'opacity=".28"')+arm('M-46 74L-60 116',KS,24)+arm('M-46 74L-60 116',KU,20)+arm('M-60 116L8 100',S,15)+hand(18,97,-10,1.300)+arm('M46 74L64 118',KU,20)+arm('M64 118L30 112',S,15)+hand(28,108,10,1.300)}),
- low:()=>room(SAND,'#EBC98E')+man(116,96,1.200,{mood:'sad'},{front:[[-42,-24],[42,-20],[-46,16]].map(q=>drop(...q,.8)).join('')})+l('M56 38q10-16 26-10t8 18-18 4M160 28q10-16 26-10t8 18-18 4',MD,4)+table(206)+glass(252,168,1.850,MG),
- chair:()=>room(SAGE,'#A9CDB4',200)+g(160,126,1.200,r(-42,-86,84,14,WOOD,5)+l('M-36-80V84M36-80V84',WD,10)+r(-30,-60,60,10,WOOD,4)+r(-30,-38,60,10,WOOD,4)+r(-50,-4,100,18,WOOD,5)+l('M-46 14V84M46 14V84',WOOD,11)),
- water:()=>room(SKY,'#A9D2DE')+table(192)+glass(160,146,2.700),
- oFoot:()=>room(ROSE,'#EDB7A5')+r(60,196,280,40,TE,18)+foot(196,124,1.180,{wrap:1}),
- oHeart:()=>room(ROSE,'#EDB7A5',240)+c(160,120,92,'#fff','opacity=".45"')+O.heart(158,126,1.350),
- oEye:()=>room(SKY,'#A9D2DE',240)+c(160,120,96,'#fff','opacity=".4"')+O.eye(160,120,1.400),
- oNerve:()=>room(SAND,'#EBC98E')+O.nerve(190,130,1.200),
- oKidneys:()=>room(SAGE,'#A9CDB4',240)+c(160,120,92,'#fff','opacity=".45"')+O.kidneys(160,118,1.400),
- oBrain:()=>room(SAND,'#EBC98E',240)+c(160,120,92,'#fff','opacity=".5"')+O.brain(160,118,1.350),
- blood:()=>room(ROSE,'#EDB7A5')+table(204)+g(120,124,1.300,r(-20,-60,40,16,CD,4)+p('M-16-44H16V46Q16 60 0 60T-16 46Z','#EAF6FA')+p('M-16-6H16V46Q16 60 0 60T-16 46Z','#C92F2F')+l('M-8-34V40','#fff',4,'opacity=".6"'))+drop(224,120,3.200,'#C92F2F'),
- bp:()=>room(SAGE,'#A9CDB4')+l('M-10 150H220',S,54)+hand(236,150,0,2.700)+r(56,116,84,70,TE,8)+r(56,140,84,8,'#3FA294')+l('M100 116C100 60 170 90 190 62',INK,6)+c(224,56,38,W)+c(224,56,38,'none',`stroke="${INK}" stroke-width="6"`)+l('M224 56L238 36',CD,5)+l('M200 56h5M224 32v5M243 56h5',INK,3.500)+c(224,56,5,INK),
- eyetest:()=>room(SKY,'#A9D2DE')+r(196,24,92,136,W,6)+[['E',44,70],['F P',26,102],['T O Z',17,128],['L P E D',11,146]].map(q=>`<text x="242" y="${q[2]}" font-family="Arial" font-weight="700" font-size="${q[1]}" text-anchor="middle" fill="${INK}">${q[0]}</text>`).join('')+man(94,104,1.100,{turn:7})
-});
-Object.assign(SC,{
- rinse:()=>room(SKY,'#A9D2DE')+l('M0 34H60Q84 34 84 58','#93A3A8',16)+r(74,54,20,16,'#7A8B90',3)+l('M80 74V150M89 74V146','#6DBBDF',6)+foot(196,122,1.180)+[[92,150,12],[112,160,9],[132,148,8]].map(k=>c(...k,'#fff','opacity=".9"')).join('')+e(92,204,60,9,'#6DBBDF')+g(266,176,1,r(-22,-70,66,94,W,8)+r(-22,4,66,8,MG)+r(-22,-10,66,5,MG)),
- cream:()=>room(SAND,'#EBC98E')+foot(212,122,1.220,{k:p('M-6 6Q-18 18-32 20Q-24 30-10 26Q4 20 4 8Q0 2-6 6Z',W)})+g(76,74,1.250,r(-20,-46,40,70,TE,6)+r(-24,-52,48,9,VE,3)+r(-20,-26,40,24,W)+drop(0,-14,.7,MG)+r(-9,24,18,13,W,3)+e(0,46,7,8,W),-32),
- socks:()=>room(SAGE,'#A9CDB4')+foot(204,122,1.220,{k:p('M-4-50V-12C-4 4-16 13-36 20C-60 29-82 33-84 47C-85 58-75 62-62 62H22C44 62 49 46 45 30C41 16 40 0 40-50Z',W)+p('M24-50V-6C24 16 28 34 12 42C-8 50-54 50-83 54Q-77 62-62 62H22C44 62 49 46 45 30C41 16 40 0 40-50Z','#E2DCCD')+r(-5,-50,46,9,MG)+r(-5,-34,46,6,MG)})+g(62,150,.620,p('M-22-60H22V0C22 10 26 14 24 26Q20 40 4 40H-44Q-62 40-60 26C-58 12-22 14-22-8Z',W)+r(-22,-60,44,12,MG)),
- nails:()=>room(ROSE,'#EDB7A5',240)+p('M44 240V170C44 140 90 134 150 138C216 142 246 160 246 200V240Z',S)+[[66,92,52],[116,104,34],[154,112,30],[188,124,28],[218,140,26]].map(k=>r(k[0]-k[2]/2,k[1],k[2],96,S,k[2]/2)+r(k[0]-k[2]*.32,k[1]+7,k[2]*.64,k[2]*.55,'#F0CDB4',3)).join('')+l('M30 82H102',VE,4,'stroke-dasharray="2 9"')+g(196,60,1.250,l('M-60 2H34','#8FA1A5',13)+l('M-60-6Q-20-24 34-22','#B9C6C9',10)+c(-22,-4,6,'#6F7F84')+l('M-68-8V10','#6F7F84',6),-8),
- remedy:()=>room(SAND,'#EBC98E')+foot(210,122,1.200,{sore:1})+l('M0 40L74 66',S,24)+hand(84,72,30,1.600)+[[104,92],[120,104],[132,120],[116,124],[142,136],[150,150],[134,146]].map(k=>c(...k,4.500,MG)).join('')+g(62,190,1.100,p('M-36-14H36Q32 24 0 24T-36-14Z',CD)+e(0,-14,36,9,MG)+e(4,-20,22,8,'#F7BE58'))+badge(),
- soak:()=>room(SKY,'#A9D2DE')+g(176,82,1,p('M-34-100H8V46H-34ZM36-100H78V46H36Z',S)+p('M-14-100H8V46H-14ZM56-100H78V46H56Z',Sd,'opacity=".3"')+p('M-40-104H14V-42Q-14-34-40-42ZM30-104H84V-42Q56-34 30-42Z',PA))+e(198,124,82,17,'#6DBBDF')+p('M116 126H280L262 216Q260 224 250 224H146Q136 224 134 216Z',CO)+l('M118 130H278',CD,7)+clock(56,120,1.080)+badge(),
- blister:()=>room(ROSE,'#EDB7A5')+foot(206,122,1.220,{k:e(-30,24,17,12,'#E9B08F')+e(-31,21,12,7,'#F8DCC6')})+l('M56 40L156 136','#8FA1A5',5)+l('M44 28L62 46',TE,15)+badge(),
- chappal:()=>room(SAND,'#D9A96A')+foot(204,112,1.200,{k:l('M-60 40Q-38 24-6 54M-60 40Q-52 28-22 26',CD,8)})+p('M98 180H262Q268 180 266 188L262 198H104Q92 194 98 180Z',WD)+badge(),
- smokeFoot:()=>room(SAGE,'#A9CDB4')+foot(222,122,1.120,{wrap:1})+g(88,84,.900,r(-64,-12,96,24,W,3)+r(32,-12,42,24,MG,3)+r(-78,-12,16,24,'#8C8680',3)+c(-78,0,8,CD)+l('M-80-24q-14-12 0-24t0-22','#8FA596',7),-8)+badge(),
- black:()=>room(ROSE,'#EDB7A5')+foot(204,118,1.280,{k:p('M-52 28C-68 33-80 38-81 47C-82 56-74 59-62 59H-44C-52 50-56 40-52 28Z','#33272C')+p('M-52 28Q-40 38-32 59H-44C-52 50-56 40-52 28Z','#7B4A5A','opacity=".7"')}),
- bleed:()=>room(ROSE,'#EDB7A5')+foot(204,118,1.250,{wrap:1,k:e(-46,42,17,11,'#C92F2F')+e(-44,42,10,6,'#8E1C1C')})+drop(120,198,1.200,'#C92F2F')+drop(146,212,.8,'#C92F2F')
-});
-// wide pictures behind each page title: the top third is left clear for words
-const HERO={
- today:m=>{const n=m==='night';return r(0,0,390,330,n?NIGHT:m==='eve'?'#F6C390':'#FAD98F')+r(0,292,390,38,n?'#203556':WOOD)+win(n?26:34,186,n?88:96,78,m)+(n?lamp(162,254,.86):'')+r(206,150,176,150,CD,34)+g(292,186,1,bust(jy({turn:-5}),{arms:[['M46 74L64 116','M64 116L34 138',[30,139,0]],['M-46 74L-66 112','M-66 112L-44 84',null]],front:cup(-48,82,.8)+hand(-36,86,-20)}))+r(190,222,34,84,'#B5432D',15)+r(362,222,34,84,'#B5432D',15)+plant(24,304,.72)},
- care:()=>r(0,0,390,300,'#BFDFC9')+r(0,264,390,36,'#8DBE9E')+g(84,168,1.050,bust(wi({turn:6}),{kind:'wi',arms:[['M-42 72L-30 112','M-30 112L30 116',null],['M42 74L60 104','M60 104L108 92',null]]}))+r(176,268,214,32,TE,10)+foot(278,196,1.200,{wrap:1})+hand(200,262,-10,1.500,Sl)+l('M120 290L190 266',Sl,17),
- diet:()=>r(0,0,390,300,'#FBC98C')+g(276,150,1.050,bust(jy({turn:-4,mood:'open'}),{arms:[['M46 74L64 116','M64 116L42 124',null],['M-46 74L-64 116','M-64 116L-44 124',null]]}))+r(0,250,390,50,WOOD)+r(0,250,390,7,'#C68552')+e(150,254,92,21,'#CBD4D6')+e(150,250,84,16,'#E9EFF0')+e(118,247,34,9,'#E7C48D')+e(118,243,34,9,'#F0D3A2')+[[112,241],[126,244],[104,245]].map(q=>e(...q,4,1.600,'#B98848')).join('')+p('M156 240H190Q188 258 173 258T156 240Z',W)+e(173,240,17,5,MD)+p('M196 242H226Q224 258 211 258T196 242Z',W)+e(211,242,15,4.500,'#3F8B5E')+glass(40,228,1.150,'#FFFDF4'),
- move:()=>r(0,0,390,300,'#F6C2B0')+r(0,270,390,30,'#D98E78')+plant(56,284,1.050)+g(286,146,.500,seat(jy({mood:'open'}),{arms:UP})),
-};
-const BODY=()=>g(0,0,1,legs()+bust(jy(),{arms:[['M-46 74L-60 122','M-60 122L-58 164',[-58,172,90]],['M46 74L60 122','M60 122L58 164',[58,172,90]]]}));
-const wrap=(k,vb='0 0 320 240',a='xMidYMid slice')=>`<svg class="art" viewBox="${vb}" preserveAspectRatio="${a}" aria-hidden="true">${k}</svg>`;
-return {SC,wrap,O,HERO,BODY,scene:n=>wrap(SC[n]()),P:{jy,wi,dr,bust,hand,arm,glass,pill,strip,win,plant,marigold,mirror,bottle,drop,cross,tick,foot,room,p,l,c,e,r,g}}
-})();
-</script>
-<script>
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
-const P=ART.P,pic=n=>`<div class="pic">${ART.scene(n)}</div>`,mark=ok=>`<svg viewBox="-23 -23 46 46" aria-hidden="true">${ok?P.tick(0,0):P.cross(0,0)}</svg>`;
+const dot=(c,d)=>`<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="21" fill="${c}" stroke="#fff" stroke-width="3"/><path d="${d}" fill="none" stroke="#fff" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const mark=ok=>ok?dot('#1F6B57','M-9 1L-3 7L9-7'):dot('#B5392B','M-7-7L7 7M7-7L-7 7');
+const pic=(n,ok)=>`<div class="pic"><img src="people/${n}.webp" alt="" loading="lazy">${ok==null?'':mark(ok)}</div>`;
 const warnMark='<svg viewBox="-23 -23 46 46" aria-hidden="true"><circle r="22" fill="#F2A32C"/><path d="M0-11V3M0 11v.1" stroke="#22302B" stroke-width="6.500" stroke-linecap="round"/></svg>';
 
 const TASKS=[
@@ -330,7 +179,7 @@ const NO=[['Never walk barefoot','Not outside, not at home, not even to the toil
 const ALARM=[['Pus, bad smell or spreading redness','pus'],['Black, blue or cold skin on the foot','black'],['Bleeding that does not stop, or new pain and swelling','bleed'],['Fever or chills','fever']];
 const ALARM2=[['Chest pain, sweating or short of breath','chest'],['<b>Shaky, sweaty or confused?</b> This can be low sugar. Take sugar or juice first, then go.','low',1]];
 const STOP=[['Chest pain','chest'],['Dizzy or short of breath','low'],['Pain or bleeding in the foot','oFoot']];
-const BEFORE=[['Ask the doctor first','Your heart and your foot must be ready.','clinic'],['A strong chair','No wheels. Against the wall.','chair'],['Shoes on','Never barefoot.','shoes'],['Water close by','Drink a little after.','water']];
+const BEFORE=[['Ask the doctor first','Your heart and your foot must be ready.','clinic2'],['A strong chair','No wheels. Against the wall.','chair'],['Shoes on','Never barefoot.','shoes2'],['Water close by','Drink a little after.','water']];
 const MOVES=[['warm','Warm up',5],['arms','Arms up',78],['side','Reach sideways',110],['sky','Reach for the sky',136.5],['circle','Make a circle',169],['push','Push forward',195],['stretch','Slow stretch',225]];
 const F={jowar:'Jowar roti',chapati:'Wheat roti',upma:'Upma',poha:'Poha',milk:'Milk, no sugar',egg:'Boiled egg',peanut:'Peanuts',guava:'1 guava',sabzi:'Sabzi, big bowl',bhindi:'Bhindi',dal:'Dal',salad:'Salad',chaas:'Buttermilk',chai:'Tea, no sugar',sprouts:'Sprouts chaat',curd:'Curd',fish:'Fish curry'};
 const MEALS=[['Breakfast','8 am',[['Pick one, with vegetables',[['jowar','2 jowar rotis'],'upma','poha']],['And one of these',['milk','egg']]]],
@@ -341,19 +190,17 @@ const MEALS=[['Breakfast','8 am',[['Pick one, with vegetables',[['jowar','2 jowa
 const LISTS=[['Eat freely',mark(1),'#1F6B57','#DDEDE2',[['@leafy','Leafy greens, methi'],'bhindi',['cabbage','Cabbage'],['cucumber','Cucumber'],['tomato','Tomato'],['gourd','Bitter gourd'],['sprouts','Sprouts'],'chaas',['@water','Water']]],
  ['Eat only a little',warnMark,'#F2A32C','#FDEBC6',[['jowar','Jowar, bajra roti'],'chapati',['ragi','Ragi'],['rice','Rice'],['potato','Potato'],['banana','Banana'],['mango','Mango'],['oil','Groundnut oil, 3 to 4 tsp a day']]],
  ['Do not eat',mark(0),'#B5392B','#FBE1D8',[['sugar','Sugar'],['jaggery','Jaggery'],['laddu','Laddu'],['jalebi','Jalebi'],['chai','Tea with sugar'],['cola','Cold drinks'],['juice','Fruit juice'],['bhajji','Bhajji'],['vada','Vada'],['maida','Maida'],['beer','Beer']]]];
-const CREDITS=/*CREDITS*/{"poha": ["SIDDHESH", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=40689426"], "egg": ["Rameshng", "CC BY-SA 2.0", "https://www.flickr.com/photos/39107352@N08/5931056506"], "peanut": ["Chandapiwa Malema", "CC0", "https://commons.wikimedia.org/wiki/File:Roasted_peanuts_in_a_bowl.jpg"], "sabzi": ["sfllaw", "CC BY-SA 2.0", "https://www.flickr.com/photos/50642338@N00/245248681"], "bhindi": ["rovingI", "CC BY 2.0", "https://www.flickr.com/photos/70522326@N00/1278119649"], "dal": ["AugustineKajur", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/Special:Redirect/page/102245001"], "sprouts": ["Abhijit Patil", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"], "cucumber": ["grongar", "CC BY 2.0", "https://www.flickr.com/photos/70757891@N00/6019669203"], "gourd": ["Salil Kumar Mukherjee", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=106528629"], "jowar": ["Hemal0105", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bhakri_1.jpg"], "chapati": ["KittyKaht from Hong Kong, Hong Kong", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"], "upma": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"], "milk": ["NIAID", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"], "guava": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"], "salad": ["Charles Haynes", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Kachumbari.jpg"], "chaas": ["Ukko-wc", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg"], "chai": ["Dadhichbittu007", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"], "curd": ["Goumisao", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Curd_in_a_traditional_Manipuri_earthen_pot.JPG"], "fish": ["Ferdous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ilish_fish_curry_in_Bangladesh_.jpg"], "cabbage": ["fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm", "GFDL 1.2", "https://commons.wikimedia.org/wiki/File:Cabbage_and_cross_section_on_white.jpg"], "tomato": ["Softeis", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"], "rice": ["Ocdp", "CC0", "https://commons.wikimedia.org/wiki/File:Meshi_001.jpg"], "ragi": ["Vsigamany", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RAGI_MUDDE.JPG"], "potato": ["Scott Bauer, USDA ARS", "Public domain", "https://commons.wikimedia.org/wiki/File:Patates.jpg"], "banana": ["TimothyPilgrim", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg"], "mango": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"], "oil": ["emilee rader from Lansing, MI, USA", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:4_gallons_of_peanut_oil.jpg"], "sugar": ["Romain Behar", "Public domain", "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"], "jaggery": ["Sanjay ach", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg"], "laddu": ["Nandhinikandhasamy", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG"], "jalebi": ["Gpkp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg"], "cola": ["Cocktailmarler", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg"], "juice": ["rawpixel.com", "CC0", "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"], "bhajji": ["Babu iyer", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg"], "vada": ["Mdsmds0", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG"], "maida": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Maida_flour.jpg"], "beer": ["KOREA.NET - Official page of the Republic of Korea", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Jeju_beer_09_(cropped).jpg"]};
+const CREDITS=/*CREDITS*/{"greeting": ["@sachin2708", "Unsplash Licence", "https://unsplash.com/photos/Jp4s-ol0RcY"], "foot care": ["@thisisengineering", "Unsplash Licence", "https://unsplash.com/photos/1OGYK567-DA"], "food page": ["@creativephotography_1121", "Unsplash Licence", "https://unsplash.com/photos/EOTHsyqni8M"], "foot check": ["@msdancingclown", "Unsplash Licence", "https://unsplash.com/photos/_w-v2QxDTrc"], "hand washing": ["@meljeanty", "Unsplash Licence", "https://unsplash.com/photos/Ks4RTBgQ_64"], "dressing": ["@darekczapski", "Unsplash Licence", "https://unsplash.com/photos/5TFzrNgl9bA"], "walker": ["@christianw", "Unsplash Licence", "https://unsplash.com/photos/G7CV5R9av_Q"], "washing feet": ["@thaysnphotography", "Unsplash Licence", "https://unsplash.com/photos/Jn0ykL0HLIE"], "cream": ["@ozzzyphotos", "Unsplash Licence", "https://unsplash.com/photos/nhEIkQVj0iI"], "shoes": ["@madmops1", "Unsplash Licence", "https://unsplash.com/photos/sbdUoXgUAJ4"], "socks": ["@thehappytoe", "Unsplash Licence", "https://unsplash.com/photos/iDyoC1ERd3c"], "nails": ["@brett_jordan", "Unsplash Licence", "https://unsplash.com/photos/7Mo838geKCQ"], "sugar meter": ["@sweetlifediabetes", "Unsplash Licence", "https://unsplash.com/photos/bPRZiasA8SM"], "clinic": ["@nci", "Unsplash Licence", "https://unsplash.com/photos/J_993suZjc0"], "barefoot": ["@mparzuchowski", "Unsplash Licence", "https://unsplash.com/photos/zoJgYWHOYaw"], "wet": ["@citydweller", "Unsplash Licence", "https://unsplash.com/photos/N8buV78yNBo"], "remedy": ["@ikshanaproductions", "Unsplash Licence", "https://unsplash.com/photos/FNGJ69dNpck"], "soak": ["@8732studio", "Unsplash Licence", "https://unsplash.com/photos/KH4AAPjb-tI"], "hot": ["@yuliia_pak", "Unsplash Licence", "https://unsplash.com/photos/4XlKcKpmjwU"], "cut": ["@inteligencia_eco", "Unsplash Licence", "https://unsplash.com/photos/quxbQxvGiPA"], "chappal": ["@sumy_sun", "Unsplash Licence", "https://unsplash.com/photos/kC2fmy5p_ck"], "cigarette": ["@iriser", "Unsplash Licence", "https://unsplash.com/photos/Pdty4SxW-2E"], "bleed": ["@alanaprilio", "Unsplash Licence", "https://unsplash.com/photos/BCtPM93R0tU"], "fever": ["@julianhochgesang", "Unsplash Licence", "https://unsplash.com/photos/AUOVdzxS-PY"], "chest": ["@sasun1990", "Unsplash Licence", "https://unsplash.com/photos/5pxhSAIxVNU"], "dizzy": ["@silverkblack", "Unsplash Licence", "https://unsplash.com/photos/gK_ifZrZ0oc"], "foot pain": ["@janromero", "Unsplash Licence", "https://unsplash.com/photos/DL4DDQb8yjc"], "doctor": ["@silverkblack", "Unsplash Licence", "https://unsplash.com/photos/Ey-IxmbZ5TQ"], "chair": ["@subspace_stills", "Unsplash Licence", "https://unsplash.com/photos/JSUUbTs_UZ0"], "walking shoes": ["@jontyson", "Unsplash Licence", "https://unsplash.com/photos/udDSYC4SZZA"], "water": ["@enginakyurt", "Unsplash Licence", "https://unsplash.com/photos/PCpoG06fcUI"], "greens": ["@fruitorvegetable", "Unsplash Licence", "https://unsplash.com/photos/4jpNPu7IW8k"], "water glass": ["@zono_0", "Unsplash Licence", "https://unsplash.com/photos/4f9JXwc-wHM"], "cracked toe": ["Nadya Peek", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Blister_on_toe.jpg"], "blister": ["SusanLesch", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Foot_blister.jpg"], "black toe": ["see file page", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Dry_gangrene_4th_toe.jpg"], "red foot": ["cbinrva", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Cellulitis_of_foot_01.jpg"], "poha": ["SIDDHESH", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=40689426"], "egg": ["Rameshng", "CC BY-SA 2.0", "https://www.flickr.com/photos/39107352@N08/5931056506"], "peanut": ["Chandapiwa Malema", "CC0", "https://commons.wikimedia.org/wiki/File:Roasted_peanuts_in_a_bowl.jpg"], "sabzi": ["sfllaw", "CC BY-SA 2.0", "https://www.flickr.com/photos/50642338@N00/245248681"], "bhindi": ["rovingI", "CC BY 2.0", "https://www.flickr.com/photos/70522326@N00/1278119649"], "dal": ["AugustineKajur", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/Special:Redirect/page/102245001"], "sprouts": ["Abhijit Patil", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"], "cucumber": ["grongar", "CC BY 2.0", "https://www.flickr.com/photos/70757891@N00/6019669203"], "gourd": ["Salil Kumar Mukherjee", "CC BY-SA 4.0", "https://commons.wikimedia.org/w/index.php?curid=106528629"], "jowar": ["Hemal0105", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Bhakri_1.jpg"], "chapati": ["KittyKaht from Hong Kong, Hong Kong", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"], "upma": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"], "milk": ["NIAID", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"], "guava": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"], "salad": ["Charles Haynes", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Kachumbari.jpg"], "chaas": ["Ukko-wc", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg"], "chai": ["Dadhichbittu007", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"], "curd": ["Goumisao", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Curd_in_a_traditional_Manipuri_earthen_pot.JPG"], "fish": ["Ferdous", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ilish_fish_curry_in_Bangladesh_.jpg"], "cabbage": ["fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm", "GFDL 1.2", "https://commons.wikimedia.org/wiki/File:Cabbage_and_cross_section_on_white.jpg"], "tomato": ["Softeis", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"], "rice": ["Ocdp", "CC0", "https://commons.wikimedia.org/wiki/File:Meshi_001.jpg"], "ragi": ["Vsigamany", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:RAGI_MUDDE.JPG"], "potato": ["Scott Bauer, USDA ARS", "Public domain", "https://commons.wikimedia.org/wiki/File:Patates.jpg"], "banana": ["TimothyPilgrim", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bananavarieties.jpg"], "mango": ["Ivar Leidus", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"], "oil": ["emilee rader from Lansing, MI, USA", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:4_gallons_of_peanut_oil.jpg"], "sugar": ["Romain Behar", "Public domain", "https://commons.wikimedia.org/wiki/File:Sucre_blanc_cassonade_complet_rapadura.jpg"], "jaggery": ["Sanjay ach", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg"], "laddu": ["Nandhinikandhasamy", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG"], "jalebi": ["Gpkp", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Basavanagudi_Kadalekai_Parishe_(2025)_Bangalore_(86).jpg"], "cola": ["Cocktailmarler", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Glass_of_Cola.jpg"], "juice": ["rawpixel.com", "CC0", "https://commons.wikimedia.org/wiki/File:Orangejuice.jpg"], "bhajji": ["Babu iyer", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg"], "vada": ["Mdsmds0", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG"], "maida": ["Thamizhpparithi Maari", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Maida_flour.jpg"], "beer": ["KOREA.NET - Official page of the Republic of Korea", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Jeju_beer_09_(cropped).jpg"]};
 
-const tile=x=>`<div>${pic(x[2])}<h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div>`;
+const tile=ok=>x=>`<div>${pic(x[2],ok)}<h3>${x[0]}</h3>${x[1]?`<p>${x[1]}</p>`:''}</div>`;
 const alarm=x=>`<div class="r ${x[2]?'low':''}">${pic(x[1])}<p>${x[0]}</p></div>`;
-const DRAWN={leafy:'<svg class="ph" viewBox="0 0 60 60"><path d="M30 56C6 50 4 28 14 24 8 14 20 4 30 8 40 4 52 14 46 24 56 28 54 50 30 56Z" fill="#3F8B5E"/><path d="M30 56V16M30 30L20 22M30 30L40 22M30 44L18 36M30 44L42 36" stroke="#CFE5D6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',water:`<svg class="ph" viewBox="-22 -25 44 50">${P.glass(0,0)}</svg>`};
-const food=x=>{const [k,n]=Array.isArray(x)?x:[x,F[x]];return `<div class="f">${k[0]==='@'?DRAWN[k.slice(1)]:`<img class="ph" src="food/${k}.webp" alt="">`}${n}</div>`};
-all('[data-hero]').forEach(e=>e.insertAdjacentHTML('afterbegin',ART.wrap(ART.HERO[e.dataset.hero](),'0 0 390 300','xMidYMax slice')));
+const food=x=>{const [k,n]=Array.isArray(x)?x:[x,F[x]];return `<div class="f">${`<img class="ph" src="${k[0]==='@'?'people/f-'+k.slice(1):'food/'+k}.webp" alt="" loading="lazy">`}${n}</div>`};
 all('[data-i]').forEach(e=>e.outerHTML=mark(+e.dataset.i));
 $('tasks').innerHTML=TASKS.map(t=>`<article class="task card" data-k="${t.k}"><div class="b"><p class="when">${t.w}</p><h3>${t.t}</h3><p>${t.p}</p>${t.k==='wound'?`<details><summary>Show me how, step by step</summary><ol class="steps">${STEPS.map((s,i)=>`<li><div><i>${i+1}</i>${s[0]}</div></li>`).join('')}</ol></details>`:''}<button class="tick" aria-pressed="false"><i><svg viewBox="0 0 20 20"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span></span></button></div></article>`).join('');
-$('blooms').innerHTML=TASKS.map(t=>`<svg viewBox="-24 -24 48 48" data-b="${t.k}" aria-hidden="true">${P.marigold(0,0,18)}</svg>`).join('');
-$('doList').innerHTML=DO.map(tile).join('');$('noList').innerHTML=NO.map(tile).join('');
+$('blooms').innerHTML=TASKS.map(t=>`<i data-b="${t.k}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10.500l4.500 4.500 8.500-10" fill="none" stroke="#fff" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`).join('');
+$('doList').innerHTML=DO.map(tile(1)).join('');$('noList').innerHTML=NO.map(tile(0)).join('');
 $('alarm').innerHTML=ALARM.map(alarm).join('');$('alarm2').innerHTML=ALARM2.map(x=>`<div class="r w ${x[2]?'low':''}"><p>${x[0]}</p></div>`).join('');$('stop').innerHTML=STOP.map(alarm).join('');
-$('before').innerHTML=BEFORE.map(tile).join('');
+$('before').innerHTML=BEFORE.map(tile()).join('');
 $('moves').innerHTML=MOVES.map(m=>`<button class="mv" data-at="${m[2]}"><img src="moves/${m[0]}.webp" alt=""><span>${m[1]}</span><small>Tap to watch</small></button>`).join('');
 $('meals').innerHTML=MEALS.map(m=>`<div class="meal card"><header><h3>${m[0]}</h3><p>${m[1]}</p></header>${m[2].map(g=>`<p class="pick">${g[0]}</p><div class="foods">${g[1].map(food).join('')}</div>`).join('')}</div>`).join('');
 $('lists').innerHTML=LISTS.map(l=>`<div class="list" style="--c:${l[2]};--lb:${l[3]}"><h2>${l[1]}${l[0]}</h2><div class="foods">${l[4].map(food).join('')}</div></div>`).join('');
@@ -363,7 +210,6 @@ Object.entries(CREDITS).forEach(([k,[by,lic,u]],i)=>{const a=document.createElem
 const ICON={today:['Today','M4 6.500h16v13.500H4zM4 10.500h16M8 4v4M16 4v4M8.500 15l2.500 2.500 4.500-4.500'],care:['Foot','M9 3V10.500C9 12.500 4 13 3.500 16.500C3.300 18.500 4 19.500 6 19.500H15.500C17.500 19.500 18 17.500 17.300 15.500C16.500 13.500 16.500 12 16.500 3M7 16v.01'],diet:['Food','M3.500 11.500h17a8.500 8.500 0 0 1-5 7.500h-7a8.500 8.500 0 0 1-5-7.500ZM9 8q-1.500-1.500 0-3M13 8q-1.500-1.500 0-3'],move:['Exercise','M12 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 5l3 5h8l3-5M9 10v5h6v-5M9 15l-1.500 6M15 15l1.500 6']};
 $('nav').innerHTML=Object.entries(ICON).map(([k,v])=>`<button data-go="${k}"${k==='today'?' class="on" aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${v[1]}"/></svg>${v[0]}</button>`).join('');
 
-const COL={today:'#FAD98F',care:'#BFDFC9',diet:'#FBC98C',move:'#F6C2B0'};
 const KEYS=['medM','medN','wound'];
 let data={};try{data=JSON.parse(localStorage.getItem('jyotiba-care')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('jyotiba-care',JSON.stringify(data))}catch(e){}};
@@ -373,12 +219,9 @@ const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 let today=midnight(),sel=new Date(today),view=new Date(today.getFullYear(),today.getMonth(),1);
 const count=k=>KEYS.filter(x=>data[k]&&data[k][x]).length;
 
-const WALL={morn:'#FAD98F',day:'#FAD98F',eve:'#F6C390',night:'#2B4672'};let mode='';
-function greet(){const h=new Date().getHours(),m=h>=19||h<5?'night':h>=17?'eve':h>=12?'day':'morn';
+function greet(){const h=new Date().getHours();
   $('greet').textContent=(h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':'Good evening')+', Jyotiba';
-  $('date').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  if(m!==mode){mode=m;COL.today=WALL[m];$('hero').style.setProperty('--hb',WALL[m]);$('hero').classList.toggle('night',m==='night');$('heroArt').innerHTML=ART.wrap(ART.HERO.today(m),'0 0 390 330','xMidYMax slice');
-    if($('t-today').classList.contains('on'))document.querySelector('meta[name=theme-color]').content=WALL[m]}}
+  $('date').textContent=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
 function renderCal(){
   const g=$('grid');g.innerHTML='SMTWTFS'.split('').map(d=>`<div class="dow">${d}</div>`).join('');
   $('month').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
@@ -396,7 +239,7 @@ function renderList(){
   const k=iso(sel),c=count(k),now=+sel===+today,day=sel.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
   $('listTitle').textContent=now?'Your 3 jobs today':day;
   all('.task').forEach(t=>{const on=!!(data[k]&&data[k][t.dataset.k]);t.classList.toggle('done',on);const b=t.querySelector('.tick');b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?'Done':'Tap when done'});
-  all('.blooms svg').forEach(b=>b.classList.toggle('done',!!(data[k]&&data[k][b.dataset.b])));
+  all('.blooms i').forEach(b=>b.classList.toggle('done',!!(data[k]&&data[k][b.dataset.b])));
   $('progT').textContent=c===3?(now?'All done today. Well done, Jyotiba!':'All 3 done'):c+' of 3 done'+(now?' today':'');$('prog').classList.toggle('all',c===3);
 }
 function renderStats(){
@@ -413,7 +256,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)return;cons
 
 function go(t){all('nav button').forEach(x=>{const on=x.dataset.go===t;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
   all('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));if(t!=='move')$('vid').pause();
-  document.querySelector('meta[name=theme-color]').content=COL[t];scrollTo(0,0)}
+  scrollTo(0,0)}
 all('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 all('.tick').forEach(b=>b.onclick=()=>{const k=iso(sel),t=b.closest('.task').dataset.k;data[k]=data[k]||{};data[k][t]=!data[k][t];save();render();push(k)});
 $('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
